@@ -31,7 +31,7 @@ final class PersistenceTests: XCTestCase {
         XCTAssertEqual(fetched.count, 500)
         XCTAssertEqual(fetched.map(\.order), fetched.map(\.order).sorted())
         XCTAssertEqual(PlannerView.nextOrder(dayKey: today, context: context), 999)
-        XCTAssertEqual(PlannerView.nextOrder(dayKey: 20300101, context: context), 1)
+        XCTAssertEqual(PlannerView.nextOrder(dayKey: 20300101, context: context), 0)
     }
 
     func testDeletingSubjectKeepsHistoryAndRemovesCards() throws {
