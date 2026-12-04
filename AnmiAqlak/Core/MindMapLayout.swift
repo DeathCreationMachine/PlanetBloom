@@ -58,7 +58,7 @@ public enum MindMapLayout {
 
         let k = order.count
         let ringRadius = k <= 1 ? 0.0 : (k == 2 ? 0.22 : 0.30)
-        let maxR = k <= 1 ? 0.36 : (k <= 3 ? 0.18 : max(0.08, 0.6 / Double(k)))
+        let maxR = k <= 1 ? 0.38 : (k == 2 ? 0.2 : (k <= 4 ? 0.17 : max(0.08, 0.7 / Double(k))))
         var clusters: [MindMap.Cluster] = []
         for (i, id) in order.enumerated() {
             let angle = 2 * Double.pi * Double(i) / Double(max(1, k)) - Double.pi / 2
@@ -72,13 +72,16 @@ public enum MindMapLayout {
         var links: [MindMap.Link] = []
         var lastInCluster: [Int: [Int]] = [:]
         let golden = 2.399963229728653
-        let step = maxR / sqrt(48)
+        var totals: [Int: Int] = [:]
+        for s in done { if let c = order.firstIndex(where: { $0 == s.subjectID }) { totals[c, default: 0] += 1 } }
         for s in done {
             guard let c = order.firstIndex(where: { $0 == s.subjectID }) else { continue }
             let j = clusters[c].starCount
             clusters[c].starCount += 1
             let jitter = unitJitter(s.id)
-            let r = min(maxR, step * sqrt(Double(j) + 0.6)) * (0.9 + 0.2 * jitter.0)
+            // Sunflower spread over the whole cluster disc; the disc fills in as stars are added.
+            let n = Double(max(totals[c] ?? 1, 10))
+            let r = maxR * sqrt((Double(j) + 0.5) / n) * (0.9 + 0.2 * jitter.0)
             let theta = Double(j) * golden + jitter.1 * 0.5
             let x = min(0.97, max(0.03, clusters[c].x + r * cos(theta)))
             let y = min(0.97, max(0.03, clusters[c].y + r * sin(theta)))

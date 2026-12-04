@@ -103,6 +103,9 @@ final class ReviewCard {
 
 enum AppSchema {
     static func container(inMemory: Bool) throws -> ModelContainer {
+        if !inMemory, let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            try? FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
+        }
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory)
         return try ModelContainer(for: Subject.self, FocusSession.self, PlannerTask.self, ReviewCard.self, configurations: config)
     }

@@ -7,6 +7,7 @@ final class AnmiAqlakUITests: XCTestCase {
         app.launchArguments = ["-ui-scenario", scenario, "-ui-tab", tab,
                                "-AppleLanguages", "(\(language))",
                                "-AppleLocale", language == "ar" ? "ar_SA" : "en_US"]
+        app.launchEnvironment["TZ"] = "Asia/Riyadh"
         app.launch()
         return app
     }

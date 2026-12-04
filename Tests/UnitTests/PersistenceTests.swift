@@ -5,8 +5,22 @@ import XCTest
 /// SwiftData behaviour (iOS only; excluded from the Linux SwiftPM run).
 @MainActor
 final class PersistenceTests: XCTestCase {
+    /// A ModelContext does not keep its container alive, so the test holds it.
+    private var container: ModelContainer?
+
+    private func makeContext() throws -> ModelContext {
+        let container = try AppSchema.container(inMemory: true)
+        self.container = container
+        return container.mainContext
+    }
+
+    override func tearDown() {
+        container = nil
+        super.tearDown()
+    }
+
     func testPlannerHandlesALongListForOneDay() throws {
-        let context = try AppSchema.container(inMemory: true).mainContext
+        let context = try makeContext()
         let today = 20261204
         for i in 0..<1000 {
             context.insert(PlannerTask(title: "Task \(i)", dayKey: i.isMultiple(of: 2) ? today : today + 1, order: Double(i)))
@@ -21,7 +35,7 @@ final class PersistenceTests: XCTestCase {
     }
 
     func testDeletingSubjectKeepsHistoryAndRemovesCards() throws {
-        let context = try AppSchema.container(inMemory: true).mainContext
+        let context = try makeContext()
         let math = Subject(name: "Math", colorIndex: 0)
         context.insert(math)
         let session = FocusSession(subject: math, startedAt: .now.addingTimeInterval(-1500), endedAt: .now, focusSeconds: 1500, plannedSeconds: 1500, completed: true, prayerPauses: 0)
@@ -47,7 +61,7 @@ final class PersistenceTests: XCTestCase {
     }
 
     func testControllerSavesACompletedSessionThatLightsAStar() throws {
-        let context = try AppSchema.container(inMemory: true).mainContext
+        let context = try makeContext()
         let math = Subject(name: "Math", colorIndex: 0)
         context.insert(math)
         let defaults = UserDefaults(suiteName: "anmi.tests.\(UUID().uuidString)")!
@@ -70,7 +84,7 @@ final class PersistenceTests: XCTestCase {
     }
 
     func testStoppingEarlyUnderAMinuteSavesNothing() throws {
-        let context = try AppSchema.container(inMemory: true).mainContext
+        let context = try makeContext()
         let controller = FocusController(defaults: UserDefaults(suiteName: "anmi.tests.\(UUID().uuidString)")!, isUITest: true)
         controller.attach(context)
         let t0 = Date()
