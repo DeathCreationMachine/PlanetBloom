@@ -1,0 +1,40 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنمِ عقلك"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmi Aqlak"
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُستخدم موقعك على هذا الآيفون فقط لحساب أوقات الصلاة، كي تتوقف جلسة المذاكرة عند الأذان. لا يُرسل إلى أي مكان."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is used only on this iPhone to calculate prayer times, so your study session can pause at the adhan. It is never sent anywhere."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
