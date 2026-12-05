@@ -60,12 +60,13 @@ final class PersistenceTests: XCTestCase {
         XCTAssertLessThanOrEqual(card.dueAt, now)
     }
 
-    func testControllerSavesACompletedSessionThatLightsAStar() throws {
+    func testControllerSavesACompletedSessionThatGrowsTheChosenPlanet() throws {
         let context = try makeContext()
         let math = Subject(name: "Math", colorIndex: 0)
         context.insert(math)
         let defaults = UserDefaults(suiteName: "anmi.tests.\(UUID().uuidString)")!
         defaults.set(false, forKey: SettingsKey.autoPause)
+        defaults.set(PlanetID.ocean.rawValue, forKey: SettingsKey.selectedPlanet)
         let controller = FocusController(defaults: defaults, isUITest: true)
         controller.attach(context)
         let t0 = Date()
@@ -79,8 +80,30 @@ final class PersistenceTests: XCTestCase {
         XCTAssertEqual(saved.first?.completed, true)
         XCTAssertEqual(saved.first?.subject?.name, "Math")
         XCTAssertEqual(controller.finished?.completed, true)
-        let map = MindMapLayout.build(subjects: [math.id], sessions: saved.map(\.record))
-        XCTAssertEqual(map.stars.count, 1)
+        XCTAssertEqual(saved.first?.planetID, PlanetID.ocean.rawValue)
+        XCTAssertEqual(controller.finished?.coins, GardenRules.coins(forFocusSeconds: 300, completed: true))
+        XCTAssertEqual(PlanetLife.build(planet: .ocean, sessions: saved.map(\.record)).sparkles.count, 1)
+        XCTAssertEqual(PlanetLife.build(planet: .verdant, sessions: saved.map(\.record)).sessions, 0)
+    }
+
+    func testPlantingAndHarvestKeepTheBalanceExact() throws {
+        let context = try makeContext()
+        let t0 = Date()
+        context.insert(FocusSession(subject: nil, startedAt: t0.addingTimeInterval(-3000), endedAt: t0.addingTimeInterval(-10),
+                                    focusSeconds: 50 * 60, plannedSeconds: 50 * 60, completed: true, prayerPauses: 0))
+        let plot = GardenPlot(planet: .verdant, slot: 0, kind: .carrot, plantedAt: t0)
+        context.insert(plot)
+        context.insert(FocusSession(subject: nil, startedAt: t0, endedAt: t0.addingTimeInterval(1800),
+                                    focusSeconds: 30 * 60, plannedSeconds: 30 * 60, completed: true, prayerPauses: 0))
+        try context.save()
+        let sessions = try context.fetch(FetchDescriptor<FocusSession>()).map(\.record)
+        XCTAssertEqual(GardenRules.stage(plot.kind, focusSeconds: GardenRules.focusSeconds(since: plot.plantedAt, sessions)), .grown)
+        plot.harvestedAt = t0.addingTimeInterval(1900)
+        try context.save()
+        let plots = try context.fetch(FetchDescriptor<GardenPlot>()).map(\.record)
+        XCTAssertEqual(GardenRules.balance(sessions: sessions, plots: plots),
+                       GardenRules.starterCoins + 13 + 9 - PlantKind.carrot.cost + PlantKind.carrot.harvestReward)
+        XCTAssertTrue(GardenRules.activePlots(on: .verdant, plots).isEmpty)
     }
 
     func testStoppingEarlyUnderAMinuteSavesNothing() throws {

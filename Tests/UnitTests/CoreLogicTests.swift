@@ -110,32 +110,6 @@ final class CoreLogicTests: XCTestCase {
         XCTAssertEqual(DayKey.adding(days: 1, to: key, calendar: riyadhCalendar), 20270101)
     }
 
-    // MARK: Mind map
-
-    func testMindMapOnlyLightsCompletedSessionsAndStaysInBounds() {
-        let a = UUID(), b = UUID()
-        var records: [SessionRecord] = []
-        for i in 0..<120 {
-            records.append(SessionRecord(subjectID: i % 3 == 0 ? b : a, endedAt: Date(timeIntervalSince1970: Double(i) * 4000), focusSeconds: 1500, completed: i % 10 != 0))
-        }
-        let map = MindMapLayout.build(subjects: [a, b], sessions: records)
-        XCTAssertEqual(map.stars.count, 108)
-        XCTAssertEqual(map.clusters.count, 2)
-        XCTAssertTrue(map.stars.allSatisfy { (0...1).contains($0.x) && (0...1).contains($0.y) })
-        XCTAssertTrue(map.links.allSatisfy { $0.from < map.stars.count && $0.to < map.stars.count })
-        XCTAssertEqual(map.totalHours, 45, accuracy: 0.001)
-        XCTAssertEqual(map.level, 10)
-        // Deterministic.
-        XCTAssertEqual(MindMapLayout.build(subjects: [a, b], sessions: records), map)
-    }
-
-    func testMindMapEmptyAndLevels() {
-        let map = MindMapLayout.build(subjects: [], sessions: [])
-        XCTAssertTrue(map.stars.isEmpty)
-        XCTAssertEqual(map.level, 1)
-        XCTAssertEqual(MindMapLayout.level(forHours: 1).level, 2)
-        XCTAssertEqual(MindMapLayout.level(forHours: 2).progress, 0.5, accuracy: 0.0001)
-    }
 }
 
 final class OrderingTests: XCTestCase {

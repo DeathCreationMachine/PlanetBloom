@@ -26,38 +26,96 @@ final class AnmiAqlakUITests: XCTestCase {
     }
 
     @MainActor
+    private func waitAndCapture(_ app: XCUIApplication, _ key: String, _ name: String) {
+        XCTAssertTrue(element(app, key).waitForExistence(timeout: 20), "\(key) missing in \(name)")
+        sleep(2)
+        capture(app, name)
+    }
+
+    @MainActor
     func testCaptureScreenshots() {
         continueAfterFailure = true
-        let shots: [(String, String, String, String, String)] = [
-            ("seed", "focus", "startSession", "v1_01_focus_setup", "ar"),
-            ("running", "focus", "sessionTimer", "v1_02_focus_running", "ar"),
-            ("prayer", "focus", "prayerCard", "v1_03_prayer_pause", "ar"),
-            ("seed", "plan", "plannerList", "v1_04_planner", "ar"),
-            ("seed", "subjects", "subjectRow", "v1_05_subjects", "ar"),
-            ("seed", "mind", "mindCanvas", "v1_07_mind", "ar"),
-            ("seed", "settings", "settingsForm", "v1_08_settings", "ar"),
-            ("running", "focus", "sessionTimer", "v1_10_focus_running_en", "en"),
-            ("seed", "mind", "mindCanvas", "v1_11_mind_en", "en")
-        ]
-        for (scenario, tab, key, name, language) in shots {
-            let app = launch(scenario, tab: tab, language: language)
-            XCTAssertTrue(element(app, key).waitForExistence(timeout: 20), "\(key) missing in \(name)")
-            sleep(1)
-            capture(app, name)
-            if name == "v1_05_subjects" {
-                let banner = element(app, "dueBanner")
-                if banner.waitForExistence(timeout: 5) {
-                    banner.tap()
-                    let show = element(app, "showAnswer")
-                    if show.waitForExistence(timeout: 5) {
-                        show.tap()
-                        _ = element(app, "cardAnswer").waitForExistence(timeout: 5)
-                        capture(app, "v1_06_review")
-                    }
-                }
+        for language in ["ar", "en"] {
+            let suffix = language == "ar" ? "" : "_en"
+            let n = language == "ar" ? 0 : 20
+
+            // Living planet, then the picker on another planet, then its garden and the seed shop.
+            var app = launch("seed", tab: "planets", language: language)
+            waitAndCapture(app, "planetCarousel", String(format: "v2_%02d_living_planet%@", 2 + n, suffix))
+            if language == "ar" {
+                element(app, "chip_dune").tap()
+                waitAndCapture(app, "planetName", String(format: "v2_%02d_planet_picker", 1))
+                element(app, "chip_verdant").tap()
+                sleep(1)
+            }
+            element(app, "openGarden").tap()
+            waitAndCapture(app, "gardenGrid", String(format: "v2_%02d_garden%@", 3 + n, suffix))
+            if language == "ar" {
+                element(app, "plot_3").tap()
+                waitAndCapture(app, "seed_carrot", "v2_04_seed_shop")
+                element(app, "seed_carrot").tap()
+                sleep(2)
+                capture(app, "v2_04b_planted")
             }
             app.terminate()
+            if language == "en" { break }
+
+            let rest: [(String, String, String, String)] = [
+                ("seed", "focus", "growingCard", "v2_05_focus_setup"),
+                ("running", "focus", "sessionTimer", "v2_06_focus_running"),
+                ("prayer", "focus", "prayerCard", "v2_07_prayer_pause"),
+                ("seed", "plan", "plannerList", "v2_09_planner"),
+                ("seed", "subjects", "subjectRow", "v2_10_subjects"),
+                ("seed", "settings", "settingsForm", "v2_12_settings")
+            ]
+            for (scenario, tab, key, name) in rest {
+                app = launch(scenario, tab: tab, language: language)
+                waitAndCapture(app, key, name)
+                if name == "v2_10_subjects" {
+                    let banner = element(app, "dueBanner")
+                    if banner.waitForExistence(timeout: 5) {
+                        banner.tap()
+                        let show = element(app, "showAnswer")
+                        if show.waitForExistence(timeout: 5) {
+                            show.tap()
+                            _ = element(app, "cardAnswer").waitForExistence(timeout: 5)
+                            capture(app, "v2_11_review")
+                        }
+                    }
+                }
+                if name == "v2_05_focus_setup" {
+                    let sleepy = element(app, "sound_sleepy")
+                    for _ in 0..<6 where !(sleepy.exists && sleepy.isHittable) { app.swipeUp() }
+                    if sleepy.exists { sleepy.tap() }
+                    sleep(1)
+                    capture(app, "v2_08_sounds")
+                }
+                app.terminate()
+            }
         }
+        // English: the focus timer too.
+        let app = launch("running", tab: "focus", language: "en")
+        waitAndCapture(app, "sessionTimer", "v2_24_focus_running_en")
+        app.terminate()
+    }
+
+    @MainActor
+    func testPlantingASeedSpendsCoinsAndFillsThePlot() {
+        let app = launch("empty", tab: "planets", language: "en")
+        let open = element(app, "openGarden")
+        XCTAssertTrue(open.waitForExistence(timeout: 20))
+        open.tap()
+        let plot = element(app, "plot_0")
+        XCTAssertTrue(plot.waitForExistence(timeout: 10))
+        XCTAssertTrue(plot.label.contains("Empty"), "a new garden starts empty")
+        plot.tap()
+        let seed = element(app, "seed_carrot")
+        XCTAssertTrue(seed.waitForExistence(timeout: 10))
+        seed.tap()
+        let planted = NSPredicate(format: "label CONTAINS %@", "Carrot")
+        expectation(for: planted, evaluatedWith: plot)
+        waitForExpectations(timeout: 10)
+        XCTAssertEqual(element(app, "coinBalance").label, "6 seed coins", "10 starter coins minus a 4-coin carrot")
     }
 
     @MainActor

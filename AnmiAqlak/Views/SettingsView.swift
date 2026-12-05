@@ -15,6 +15,7 @@ struct SettingsView: View {
     @AppStorage(SettingsKey.haptics) private var haptics = true
     @AppStorage(SettingsKey.sound) private var sound = FocusSound.off.rawValue
     @AppStorage(SettingsKey.soundVolume) private var volume = 0.6
+    @AppStorage(SettingsKey.soundEffects) private var soundEffects = true
     @State private var confirmErase = false
 
     private var info: [String: Any] { Bundle.main.infoDictionary ?? [:] }
@@ -35,7 +36,7 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(Theme.background.ignoresSafeArea())
+            .appBackground()
             .navigationTitle(loc("Settings"))
             .tint(Theme.accent)
             .accessibilityIdentifier("settingsForm")
@@ -143,6 +144,7 @@ struct SettingsView: View {
                 }
             }
             Toggle(loc("Haptics"), isOn: $haptics)
+            Toggle(loc("Sound effects"), isOn: $soundEffects)
         }
     }
 
@@ -181,6 +183,7 @@ struct SettingsView: View {
         try? context.delete(model: PlannerTask.self)
         try? context.delete(model: ReviewCard.self)
         try? context.delete(model: Subject.self)
+        try? context.delete(model: GardenPlot.self)
         try? context.save()
     }
 }

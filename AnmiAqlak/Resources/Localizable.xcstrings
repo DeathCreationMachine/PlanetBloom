@@ -1,13 +1,24 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%@ focused · %lld stars": {
+    "%@ focused in total": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ من التركيز · النجوم: %lld"
+            "value": "%@ من التركيز إجمالًا"
+          }
+        }
+      }
+    },
+    "%@ garden": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حديقة %@"
           }
         }
       }
@@ -23,6 +34,17 @@
         }
       }
     },
+    "%@ of focus": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ من التركيز"
+          }
+        }
+      }
+    },
     "%@ of focus saved.": {
       "extractionState": "manual",
       "localizations": {
@@ -34,13 +56,57 @@
         }
       }
     },
-    "%@ of focus. A new star is lit in your mind map.": {
+    "%@ of focus. A new star joins %@.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ من التركيز. أضاءت نجمة جديدة في خريطة عقلك."
+            "value": "%@ من التركيز. انضمت نجمة جديدة إلى %@."
+          }
+        }
+      }
+    },
+    "%@, %lld coins, grows in %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، السعر: %lld، ينمو خلال %@"
+          }
+        }
+      }
+    },
+    "%@, locked": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@، مقفل"
+          }
+        }
+      }
+    },
+    "%@: %lld min to go": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: باقي %lld د"
+          }
+        }
+      }
+    },
+    "%@: %lld stars, %lld moons": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: النجوم %lld، الأقمار %lld"
           }
         }
       }
@@ -230,7 +296,7 @@
         }
       }
     },
-    "%lld stars": {
+    "%lld seed coins": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
@@ -239,37 +305,37 @@
               "few": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld نجوم"
+                  "value": "%lld عملات بذور"
                 }
               },
               "many": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld نجمة"
+                  "value": "%lld عملة بذور"
                 }
               },
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نجمة واحدة"
+                  "value": "عملة بذور واحدة"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld نجمة"
+                  "value": "%lld عملة بذور"
                 }
               },
               "two": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "نجمتان"
+                  "value": "عملتا بذور"
                 }
               },
               "zero": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "لا نجوم"
+                  "value": "لا عملات بذور"
                 }
               }
             }
@@ -281,13 +347,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld star"
+                  "value": "%lld seed coin"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld stars"
+                  "value": "%lld seed coins"
                 }
               }
             }
@@ -306,13 +372,13 @@
         }
       }
     },
-    "A new star is lit in your mind map.": {
+    "A new star joins your planet, and your garden grows.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أضاءت نجمة جديدة في خريطة عقلك."
+            "value": "انضمت نجمة جديدة إلى كوكبك، وكبرت حديقتك."
           }
         }
       }
@@ -438,6 +504,17 @@
         }
       }
     },
+    "Apple tree": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شجرة تفاح"
+          }
+        }
+      }
+    },
     "Archive subject": {
       "extractionState": "manual",
       "localizations": {
@@ -504,6 +581,28 @@
         }
       }
     },
+    "Bloom level": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستوى الازدهار"
+          }
+        }
+      }
+    },
+    "Bloom level %lld · %lld stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستوى الازدهار %lld · النجوم: %lld"
+          }
+        }
+      }
+    },
     "Break": {
       "extractionState": "manual",
       "localizations": {
@@ -548,6 +647,28 @@
         }
       }
     },
+    "Brown noise": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء بنية"
+          }
+        }
+      }
+    },
+    "Café murmur": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "همهمة المقهى"
+          }
+        }
+      }
+    },
     "Cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -555,6 +676,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "إلغاء"
+          }
+        }
+      }
+    },
+    "Candy": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحلوى"
+          }
+        }
+      }
+    },
+    "Carrot": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جزر"
+          }
+        }
+      }
+    },
+    "Choose a seed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر بذرة"
           }
         }
       }
@@ -570,6 +724,28 @@
         }
       }
     },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
+          }
+        }
+      }
+    },
+    "Cosy volcanoes and glowing rivers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "براكين لطيفة وأنهار متوهجة."
+          }
+        }
+      }
+    },
     "Could not find your location. Try again, or choose a city.": {
       "extractionState": "manual",
       "localizations": {
@@ -581,6 +757,28 @@
         }
       }
     },
+    "Crackling fire": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طقطقة النار"
+          }
+        }
+      }
+    },
+    "Date palm": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نخلة تمر"
+          }
+        }
+      }
+    },
     "Day": {
       "extractionState": "manual",
       "localizations": {
@@ -588,17 +786,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "اليوم"
-          }
-        }
-      }
-    },
-    "Deep noise": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ضجيج عميق"
           }
         }
       }
@@ -691,6 +878,17 @@
         }
       }
     },
+    "Dune": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكثبان"
+          }
+        }
+      }
+    },
     "Easy": {
       "extractionState": "manual",
       "localizations": {
@@ -702,6 +900,17 @@
         }
       }
     },
+    "Eggplant": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باذنجان"
+          }
+        }
+      }
+    },
     "Email us": {
       "extractionState": "manual",
       "localizations": {
@@ -709,6 +918,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "راسلنا بالبريد"
+          }
+        }
+      }
+    },
+    "Ember": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجمرة"
+          }
+        }
+      }
+    },
+    "Empty plot. Plant a seed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حوض فارغ. اغرس بذرة"
           }
         }
       }
@@ -768,6 +999,17 @@
         }
       }
     },
+    "Everything here is fully grown. Tap a plant to harvest it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء هنا اكتمل نموه. المس نبتة لتحصدها."
+          }
+        }
+      }
+    },
     "Everything you add stays on this iPhone.": {
       "extractionState": "manual",
       "localizations": {
@@ -790,13 +1032,24 @@
         }
       }
     },
-    "Finish your first focus session to light your first star.": {
+    "Finish %@ for +%lld seed coins and a new star.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أكمل أول جلسة تركيز لتضيء أول نجمة."
+            "value": "أكمل %@ لتربح +%lld من عملات البذور ونجمة جديدة."
+          }
+        }
+      }
+    },
+    "Flowers and roses": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زهور وورود"
           }
         }
       }
@@ -878,6 +1131,17 @@
         }
       }
     },
+    "Fresh snow and blue ice.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثلج ناعم وجليد أزرق."
+          }
+        }
+      }
+    },
     "Front of the card": {
       "extractionState": "manual",
       "localizations": {
@@ -889,6 +1153,72 @@
         }
       }
     },
+    "Frost": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجليد"
+          }
+        }
+      }
+    },
+    "Fruit trees": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أشجار مثمرة"
+          }
+        }
+      }
+    },
+    "Fruits": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فواكه"
+          }
+        }
+      }
+    },
+    "Fully grown": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتمل نموها"
+          }
+        }
+      }
+    },
+    "Fully grown after %lld more focus minutes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باقي على اكتمال نموها: %lld د من التركيز."
+          }
+        }
+      }
+    },
+    "Golden sand and a palm oasis.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمال ذهبية وواحة نخيل."
+          }
+        }
+      }
+    },
     "Good": {
       "extractionState": "manual",
       "localizations": {
@@ -896,6 +1226,61 @@
           "stringUnit": {
             "state": "translated",
             "value": "جيدة"
+          }
+        }
+      }
+    },
+    "Grapes": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنب"
+          }
+        }
+      }
+    },
+    "Grow here": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر هذا الكوكب"
+          }
+        }
+      }
+    },
+    "Growing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنمو"
+          }
+        }
+      }
+    },
+    "Growing %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنمّي الآن: %@"
+          }
+        }
+      }
+    },
+    "Growing here": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كوكبك الحالي"
           }
         }
       }
@@ -918,6 +1303,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "صعبة"
+          }
+        }
+      }
+    },
+    "Harvest (+%lld coins)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احصد واربح +%lld"
           }
         }
       }
@@ -977,17 +1373,6 @@
         }
       }
     },
-    "Level %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المستوى %lld"
-          }
-        }
-      }
-    },
     "Location access is off. Choose a city, or allow location in the Settings app.": {
       "extractionState": "manual",
       "localizations": {
@@ -1010,13 +1395,13 @@
         }
       }
     },
-    "Mind": {
+    "Marshmallow hills, all pink.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عقلك"
+            "value": "تلال من المارشميلو، كلها وردية."
           }
         }
       }
@@ -1043,6 +1428,28 @@
         }
       }
     },
+    "Moons": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأقمار"
+          }
+        }
+      }
+    },
+    "Morning birds": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عصافير الصباح"
+          }
+        }
+      }
+    },
     "Move to tomorrow": {
       "extractionState": "manual",
       "localizations": {
@@ -1061,6 +1468,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "موقعي"
+          }
+        }
+      }
+    },
+    "Nebula": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السديم"
           }
         }
       }
@@ -1109,17 +1527,6 @@
         }
       }
     },
-    "Next level at %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المستوى التالي عند %@"
-          }
-        }
-      }
-    },
     "Next review: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1127,6 +1534,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "المراجعة القادمة: %@"
+          }
+        }
+      }
+    },
+    "Next: your %@ is fully grown after %lld more focus minutes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي: %@، باقي %lld د من التركيز حتى يكتمل نموها."
+          }
+        }
+      }
+    },
+    "Night crickets": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صراصير الليل"
           }
         }
       }
@@ -1197,6 +1626,28 @@
         }
       }
     },
+    "Ocean": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحيط"
+          }
+        }
+      }
+    },
+    "Ocean waves": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أمواج البحر"
+          }
+        }
+      }
+    },
     "One block of %@, no breaks.": {
       "extractionState": "manual",
       "localizations": {
@@ -1204,6 +1655,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "فترة واحدة مدتها %@، بلا استراحات."
+          }
+        }
+      }
+    },
+    "Open garden": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح الحديقة"
+          }
+        }
+      }
+    },
+    "Orange tree": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شجرة برتقال"
           }
         }
       }
@@ -1252,6 +1725,17 @@
         }
       }
     },
+    "Pink roses": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورود وردية"
+          }
+        }
+      }
+    },
     "Plan": {
       "extractionState": "manual",
       "localizations": {
@@ -1263,6 +1747,17 @@
         }
       }
     },
+    "Planets": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكواكب"
+          }
+        }
+      }
+    },
     "Planned": {
       "extractionState": "manual",
       "localizations": {
@@ -1270,6 +1765,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "المخطط"
+          }
+        }
+      }
+    },
+    "Plants grow with every focus minute. Nothing ever wilts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النباتات تكبر مع كل دقيقة تركيز، ولا شيء يذبل أبدًا."
           }
         }
       }
@@ -1340,13 +1846,24 @@
         }
       }
     },
-    "Progress to the next level": {
+    "Progress to the next bloom level": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "التقدم نحو المستوى التالي"
+            "value": "التقدم نحو مستوى الازدهار التالي"
+          }
+        }
+      }
+    },
+    "Pumpkin": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يقطين"
           }
         }
       }
@@ -1380,6 +1897,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "رمضان: العشاء بعد المغرب بساعتين"
+          }
+        }
+      }
+    },
+    "Red roses": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورود حمراء"
           }
         }
       }
@@ -1494,6 +2022,17 @@
         }
       }
     },
+    "Seed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بذرة"
+          }
+        }
+      }
+    },
     "Session complete": {
       "extractionState": "manual",
       "localizations": {
@@ -1571,6 +2110,50 @@
         }
       }
     },
+    "Sleepy breathing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنفاس نائمة"
+          }
+        }
+      }
+    },
+    "Soft hills and a little pond.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تلال ناعمة وبركة صغيرة."
+          }
+        }
+      }
+    },
+    "Sound effects": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المؤثرات الصوتية"
+          }
+        }
+      }
+    },
+    "Sprout": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "برعم"
+          }
+        }
+      }
+    },
     "Stand up, stretch, drink some water.": {
       "extractionState": "manual",
       "localizations": {
@@ -1582,6 +2165,17 @@
         }
       }
     },
+    "Stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النجوم"
+          }
+        }
+      }
+    },
     "Start session": {
       "extractionState": "manual",
       "localizations": {
@@ -1589,6 +2183,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "ابدأ الجلسة"
+          }
+        }
+      }
+    },
+    "Strawberry": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فراولة"
           }
         }
       }
@@ -1637,6 +2242,17 @@
         }
       }
     },
+    "Sunflower": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوّار الشمس"
+          }
+        }
+      }
+    },
     "Support": {
       "extractionState": "manual",
       "localizations": {
@@ -1644,6 +2260,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "الدعم"
+          }
+        }
+      }
+    },
+    "Tap an empty plot to plant your first seed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المس حوضًا فارغًا لتغرس أول بذرة."
           }
         }
       }
@@ -1703,13 +2330,13 @@
         }
       }
     },
-    "Time you already focused is saved, but only finished sessions light a star.": {
+    "Time you already focused is saved and still grows your garden, but only finished sessions add a star to your planet.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يُحفظ الوقت الذي ركزت فيه، لكن الجلسات المكتملة فقط تضيء نجمة."
+            "value": "وقت تركيزك محفوظ وينمّي حديقتك، لكن الجلسات المكتملة فقط تضيف نجمة إلى كوكبك."
           }
         }
       }
@@ -1758,6 +2385,17 @@
         }
       }
     },
+    "Tomato": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طماطم"
+          }
+        }
+      }
+    },
     "Tomorrow": {
       "extractionState": "manual",
       "localizations": {
@@ -1780,6 +2418,17 @@
         }
       }
     },
+    "Tulips": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توليب"
+          }
+        }
+      }
+    },
     "Umm al-Qura times for %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1787,6 +2436,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "أوقات أم القرى لـ%@"
+          }
+        }
+      }
+    },
+    "Unlocks after %@ of focus. %@ to go.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُفتح بعد %@ من التركيز. باقي %@."
           }
         }
       }
@@ -1824,6 +2484,28 @@
         }
       }
     },
+    "Vegetables": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خضروات"
+          }
+        }
+      }
+    },
+    "Verdant": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخضراء"
+          }
+        }
+      }
+    },
     "Version %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1831,6 +2513,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "الإصدار %@"
+          }
+        }
+      }
+    },
+    "Violet swirls and crystal flowers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوامات بنفسجية وزهور بلورية."
           }
         }
       }
@@ -1846,13 +2539,46 @@
         }
       }
     },
-    "Waves": {
+    "Warm water and tiny islands.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أمواج"
+            "value": "مياه دافئة وجزر صغيرة."
+          }
+        }
+      }
+    },
+    "Watermelon": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطيخ"
+          }
+        }
+      }
+    },
+    "White noise": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضوضاء بيضاء"
+          }
+        }
+      }
+    },
+    "Wind": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رياح"
           }
         }
       }
@@ -1890,24 +2616,13 @@
         }
       }
     },
-    "Your mind": {
+    "Your planets": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عقلك"
-          }
-        }
-      }
-    },
-    "Your mind map: %lld stars across %lld subjects": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "خريطة عقلك: %lld من النجوم في %lld من المواد"
+            "value": "كواكبك"
           }
         }
       }
@@ -1941,17 +2656,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "تتوقف جلستك عند الأذان، ولا يُحسب وقت الصلاة."
-          }
-        }
-      }
-    },
-    "day streak": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أيام متتالية"
           }
         }
       }

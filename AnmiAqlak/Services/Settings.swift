@@ -15,6 +15,8 @@ enum SettingsKey {
     static let haptics = "session.haptics"
     static let sound = "session.sound"
     static let soundVolume = "session.soundVolume"
+    static let soundEffects = "app.soundEffects"
+    static let selectedPlanet = "garden.selectedPlanet"
     static let selectedSubjectID = "session.selectedSubjectID"
     static let activeSession = "session.active"
 }

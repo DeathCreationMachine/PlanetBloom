@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 enum AppTab: String, Hashable {
-    case focus, plan, subjects, mind, settings
+    case focus, plan, subjects, planets, settings
 }
 
 @MainActor @Observable
@@ -75,7 +75,7 @@ struct RootView: View {
             Tab(loc("Focus"), systemImage: "timer", value: AppTab.focus) { FocusView() }
             Tab(loc("Plan"), systemImage: "checklist", value: AppTab.plan) { PlannerView() }
             Tab(loc("Subjects"), systemImage: "books.vertical", value: AppTab.subjects) { SubjectsView() }
-            Tab(loc("Mind"), systemImage: "sparkles", value: AppTab.mind) { MindView() }
+            Tab(loc("Planets"), systemImage: "globe.europe.africa.fill", value: AppTab.planets) { PlanetsView() }
             Tab(loc("Settings"), systemImage: "gearshape", value: AppTab.settings) { SettingsView() }
         }
         .tint(Theme.accent)

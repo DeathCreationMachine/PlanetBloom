@@ -6,13 +6,16 @@ public struct SessionRecord: Sendable, Equatable {
     public var endedAt: Date
     public var focusSeconds: Int
     public var completed: Bool
+    /// The planet the session grew (raw `PlanetID`); nil means the first planet.
+    public var planetID: String?
 
-    public init(id: UUID = UUID(), subjectID: UUID?, endedAt: Date, focusSeconds: Int, completed: Bool) {
+    public init(id: UUID = UUID(), subjectID: UUID?, endedAt: Date, focusSeconds: Int, completed: Bool, planetID: String? = nil) {
         self.id = id
         self.subjectID = subjectID
         self.endedAt = endedAt
         self.focusSeconds = focusSeconds
         self.completed = completed
+        self.planetID = planetID
     }
 }
 

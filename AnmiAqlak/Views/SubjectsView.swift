@@ -55,7 +55,7 @@ struct SubjectsView: View {
                 .listRowBackground(Theme.surface)
             }
             .scrollContentBackground(.hidden)
-            .background(Theme.background.ignoresSafeArea())
+            .appBackground()
             .navigationTitle(loc("Subjects"))
             .toolbar {
                 Button { showingAdd = true } label: { Label(loc("Add subject"), systemImage: "plus") }
@@ -183,7 +183,7 @@ struct SubjectDetailView: View {
             .listRowBackground(Theme.surface)
         }
         .scrollContentBackground(.hidden)
-        .background(Theme.background.ignoresSafeArea())
+        .appBackground()
         .navigationTitle(subject.name)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $addingCard) { AddCardSheet(subject: subject) }
@@ -292,7 +292,7 @@ struct ReviewView: View {
             }
         }
         .padding(Theme.spaceL)
-        .background(Theme.background.ignoresSafeArea())
+        .appBackground()
         .navigationTitle(loc("Review"))
         .navigationBarTitleDisplayMode(.inline)
     }

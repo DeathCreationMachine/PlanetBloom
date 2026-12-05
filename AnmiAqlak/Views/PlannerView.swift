@@ -14,7 +14,7 @@ struct PlannerView: View {
                 TaskListView(dayKey: dayKey)
                     .id(dayKey)
             }
-            .background(Theme.background.ignoresSafeArea())
+            .appBackground()
             .safeAreaInset(edge: .bottom) { addBar }
             .navigationTitle(loc("Plan"))
             .toolbar { EditButton() }

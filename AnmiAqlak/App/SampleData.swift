@@ -15,8 +15,9 @@ enum SampleData {
         }
         subjects.forEach { context.insert($0) }
 
-        // About two weeks of sessions, with a streak up to today.
+        // About two weeks of sessions, with a streak up to today. Most grow Verdant, some Ocean.
         let calendar = Calendar.current
+        var inserted: [FocusSession] = []
         for day in 0..<16 where day != 9 {
             let perDay = day == 0 ? 2 : 1 + (day * 7) % 3
             for n in 0..<perDay {
@@ -25,10 +26,15 @@ enum SampleData {
                 let end = calendar.date(byAdding: .day, value: -day, to: calendar.startOfDay(for: now))!
                     .addingTimeInterval(Double(9 + n * 3) * 3600 + Double(minutes * 60))
                 guard end < now else { continue }
-                context.insert(FocusSession(subject: subject, startedAt: end.addingTimeInterval(Double(-minutes * 60)), endedAt: end,
-                                            focusSeconds: minutes * 60, plannedSeconds: minutes * 60, completed: (day + n) % 7 != 3, prayerPauses: n))
+                let session = FocusSession(subject: subject, startedAt: end.addingTimeInterval(Double(-minutes * 60)), endedAt: end,
+                                           focusSeconds: minutes * 60, plannedSeconds: minutes * 60, completed: (day + n) % 7 != 3, prayerPauses: n,
+                                           planetID: day % 4 == 1 ? PlanetID.ocean.rawValue : PlanetID.verdant.rawValue)
+                context.insert(session)
+                inserted.append(session)
             }
         }
+
+        seedGarden(into: context, sessions: inserted)
 
         let today = DayKey.key(for: now)
         let tasks = ar
@@ -49,6 +55,33 @@ enum SampleData {
         }
         try? context.save()
         return subjects
+    }
+
+    /// Plants at a mix of growth stages: each is planted just before enough recent focus to reach
+    /// roughly the wanted minutes, so the garden looks the same whatever time the tests run.
+    @MainActor
+    private static func seedGarden(into context: ModelContext, sessions: [FocusSession]) {
+        let recent = sessions.sorted { $0.endedAt > $1.endedAt }
+        func plantedAt(afterFocusMinutes minutes: Int) -> Date {
+            guard minutes > 0, let latest = recent.first else { return (recent.first?.endedAt ?? .now).addingTimeInterval(60) }
+            var sum = 0
+            for s in recent {
+                sum += s.focusSeconds / 60
+                if sum >= minutes { return s.endedAt.addingTimeInterval(-1) }
+            }
+            return latest.endedAt.addingTimeInterval(-86_400 * 30)
+        }
+        let verdant: [(Int, PlantKind, Int)] = [
+            (0, .roseRed, 999), (1, .tomato, 999), (2, .palm, 95), (4, .strawberry, 999), (5, .sunflower, 25),
+            (6, .apple, 30), (7, .tulip, 999), (9, .watermelon, 40), (11, .carrot, 0)
+        ]
+        for (slot, kind, minutes) in verdant {
+            context.insert(GardenPlot(planet: .verdant, slot: slot, kind: kind, plantedAt: plantedAt(afterFocusMinutes: minutes)))
+        }
+        let ocean: [(Int, PlantKind, Int)] = [(0, .orange, 999), (1, .rosePink, 999), (4, .grapes, 40)]
+        for (slot, kind, minutes) in ocean {
+            context.insert(GardenPlot(planet: .ocean, slot: slot, kind: kind, plantedAt: plantedAt(afterFocusMinutes: minutes)))
+        }
     }
 }
 #endif

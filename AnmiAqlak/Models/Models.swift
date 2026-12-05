@@ -30,8 +30,10 @@ final class FocusSession {
     var completed: Bool = false
     var prayerPauses: Int = 0
     var note: String = ""
+    /// Raw `PlanetID` this session grew. Added in v2 with a default, so older stores migrate as-is.
+    var planetID: String = PlanetID.verdant.rawValue
 
-    init(subject: Subject?, startedAt: Date, endedAt: Date, focusSeconds: Int, plannedSeconds: Int, completed: Bool, prayerPauses: Int) {
+    init(subject: Subject?, startedAt: Date, endedAt: Date, focusSeconds: Int, plannedSeconds: Int, completed: Bool, prayerPauses: Int, planetID: String = PlanetID.verdant.rawValue) {
         self.id = UUID()
         self.subject = subject
         self.startedAt = startedAt
@@ -40,10 +42,11 @@ final class FocusSession {
         self.plannedSeconds = plannedSeconds
         self.completed = completed
         self.prayerPauses = prayerPauses
+        self.planetID = planetID
     }
 
     var record: SessionRecord {
-        SessionRecord(id: id, subjectID: subject?.id, endedAt: endedAt, focusSeconds: focusSeconds, completed: completed)
+        SessionRecord(id: id, subjectID: subject?.id, endedAt: endedAt, focusSeconds: focusSeconds, completed: completed, planetID: planetID)
     }
 }
 
@@ -101,12 +104,39 @@ final class ReviewCard {
     }
 }
 
+/// One plant in a planet's garden. Plots are never deleted: a harvested plot keeps its row (with
+/// `harvestedAt`) so the coin balance, which is recomputed from history, stays exact.
+@Model
+final class GardenPlot {
+    #Index<GardenPlot>([\.planetID])
+    var id: UUID = UUID()
+    var planetID: String = PlanetID.verdant.rawValue
+    var slot: Int = 0
+    var kindRaw: String = PlantKind.carrot.rawValue
+    var plantedAt: Date = Date()
+    var harvestedAt: Date?
+
+    init(planet: PlanetID, slot: Int, kind: PlantKind, plantedAt: Date = Date()) {
+        self.id = UUID()
+        self.planetID = planet.rawValue
+        self.slot = slot
+        self.kindRaw = kind.rawValue
+        self.plantedAt = plantedAt
+    }
+
+    var kind: PlantKind { PlantKind(rawValue: kindRaw) ?? .carrot }
+
+    var record: PlotRecord {
+        PlotRecord(planetID: planetID, slot: slot, kind: kind, plantedAt: plantedAt, harvestedAt: harvestedAt)
+    }
+}
+
 enum AppSchema {
     static func container(inMemory: Bool) throws -> ModelContainer {
         if !inMemory, let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
             try? FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
         }
         let config = ModelConfiguration(isStoredInMemoryOnly: inMemory)
-        return try ModelContainer(for: Subject.self, FocusSession.self, PlannerTask.self, ReviewCard.self, configurations: config)
+        return try ModelContainer(for: Subject.self, FocusSession.self, PlannerTask.self, ReviewCard.self, GardenPlot.self, configurations: config)
     }
 }

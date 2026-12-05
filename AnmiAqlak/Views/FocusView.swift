@@ -15,7 +15,7 @@ struct FocusView: View {
                     SessionSetupView()
                 }
             }
-            .background(Theme.background.ignoresSafeArea())
+            .appBackground()
             .navigationTitle(loc("Focus"))
         }
         .sensoryFeedback(.impact(weight: .medium), trigger: focus.feedback) { _, _ in haptics }
@@ -36,6 +36,7 @@ struct SessionSetupView: View {
     @AppStorage(SettingsKey.defaultBreakMinutes) private var breakMinutes = 5
     @AppStorage(SettingsKey.selectedSubjectID) private var selectedSubjectID = ""
     @AppStorage(SettingsKey.sound) private var sound = FocusSound.off.rawValue
+    @AppStorage(SettingsKey.soundVolume) private var volume = 0.6
     @AppStorage(SettingsKey.autoPause) private var autoPause = true
     @AppStorage(SettingsKey.cityID) private var cityID = "riyadh"
     @AppStorage(SettingsKey.locationMode) private var locationMode = "city"
@@ -48,6 +49,7 @@ struct SessionSetupView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Theme.spaceL) {
+                GrowingCard(focusMinutes: minutes)
                 subjectCard
                 durationCard
                 breaksCard
@@ -150,7 +152,7 @@ struct SessionSetupView: View {
     private var prayerCard: some View {
         Card {
             HStack(spacing: Theme.spaceM) {
-                Image(systemName: "moon.stars.fill").foregroundStyle(Theme.accent).font(.title3)
+                Image(systemName: "moon.stars.fill").foregroundStyle(Theme.accentGradient).font(.title2)
                 TimelineView(.everyMinute) { ctx in
                     let next = PrayerSchedule.next(after: ctx.date, in: PrayerSettings.adhans(around: ctx.date))
                     VStack(alignment: .leading, spacing: 2) {
@@ -173,15 +175,10 @@ struct SessionSetupView: View {
 
     private var soundCard: some View {
         Card {
-            Picker(selection: $sound) {
-                ForEach(FocusSound.allCases) { s in
-                    Label(s.title, systemImage: s.symbol).tag(s.rawValue)
-                }
-            } label: {
-                Text(loc("Focus sound"))
-            }
-            .tint(Theme.accent)
+            Text(loc("Focus sound")).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.textMuted)
+            SoundPicker(sound: $sound, volume: $volume)
         }
+        .accessibilityIdentifier("soundCard")
     }
 }
 
@@ -189,6 +186,7 @@ struct SessionSetupView: View {
 
 struct ActiveSessionView: View {
     @Environment(FocusController.self) private var focus
+    @AppStorage(SettingsKey.selectedPlanet) private var planetRaw = PlanetID.verdant.rawValue
     let engine: FocusEngine
     @State private var confirmStop = false
 
@@ -214,7 +212,7 @@ struct ActiveSessionView: View {
             Button(loc("End session"), role: .destructive) { focus.stop() }
             Button(loc("Keep going"), role: .cancel) {}
         } message: {
-            Text(loc("Time you already focused is saved, but only finished sessions light a star."))
+            Text(loc("Time you already focused is saved and still grows your garden, but only finished sessions add a star to your planet."))
         }
     }
 
@@ -223,17 +221,22 @@ struct ActiveSessionView: View {
         let remaining = engine.remaining(at: now)
         let progress = total > 0 ? 1 - remaining / total : 1
         let isRest = engine.currentSegment?.kind == .rest
+        let ringColors: [Color] = isRest ? [Theme.rgb(0x2EC4A0), Theme.rgb(0x8EF07A), Theme.rgb(0x2EC4A0)]
+                                         : [Theme.accent, Theme.rgb(0xFF6FB5), Theme.rgb(0xFFB020), Theme.accent]
         return ZStack {
-            Circle().stroke(Theme.border, lineWidth: 14)
+            Circle().fill(Theme.surface).shadow(color: Theme.accent.opacity(0.15), radius: 20, y: 8)
+            Circle().stroke(Theme.border.opacity(0.8), lineWidth: 16)
             Circle()
                 .trim(from: 0, to: progress)
-                .stroke(isRest ? Theme.success : Theme.accent, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                .stroke(AngularGradient(colors: ringColors, center: .center), style: StrokeStyle(lineWidth: 16, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(.linear(duration: 1), value: progress)
-            VStack(spacing: Theme.spaceS) {
+            VStack(spacing: Theme.spaceXS) {
+                Image(PlanetID(stored: planetRaw).imageName).resizable().scaledToFit().frame(width: 64, height: 64)
+                    .accessibilityHidden(true)
                 Text(phaseTitle).font(.headline).foregroundStyle(Theme.textMuted)
                 Text(Format.clock(remaining))
-                    .font(.system(size: 56, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 54, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(Theme.text)
                     .accessibilityIdentifier("sessionTimer")
                 if engine.phase == .paused {
@@ -241,7 +244,7 @@ struct ActiveSessionView: View {
                 }
             }
         }
-        .frame(width: 260, height: 260)
+        .frame(width: 280, height: 280)
         .accessibilityElement(children: .combine)
     }
 
@@ -317,7 +320,7 @@ struct PrayerPauseCard: View {
         }
         .padding(Theme.spaceXL)
         .frame(maxWidth: .infinity)
-        .background(LinearGradient(colors: [Theme.sky, Theme.skyHigh], startPoint: .top, endPoint: .bottom),
+        .background(LinearGradient(colors: [Theme.stageTop, Theme.stageMid], startPoint: .top, endPoint: .bottom),
                     in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("prayerCard")
@@ -334,16 +337,22 @@ struct FinishedSheet: View {
 
     var body: some View {
         VStack(spacing: Theme.spaceL) {
-            Image(systemName: summary.completed ? "sparkles" : "checkmark.circle")
-                .font(.system(size: 44))
-                .foregroundStyle(Theme.accent)
-                .accessibilityHidden(true)
+            ZStack {
+                if summary.completed { CelebrationBurst() }
+                Image(summary.planet.imageName).resizable().scaledToFit().frame(width: 96, height: 96)
+                    .shadow(color: summary.planet.glow.1.opacity(0.5), radius: 12)
+            }
+            .frame(height: 110)
+            .accessibilityHidden(true)
             Text(summary.completed ? loc("Session complete") : loc("Session saved"))
-                .font(.title2.weight(.bold))
-            Text(summary.completed ? loc("%@ of focus. A new star is lit in your mind map.", Format.minutes(seconds: summary.focusSeconds))
+                .font(.title2.weight(.bold)).fontDesign(.rounded)
+            Text(summary.completed ? loc("%@ of focus. A new star joins %@.", Format.minutes(seconds: summary.focusSeconds), summary.planet.name)
                                    : loc("%@ of focus saved.", Format.minutes(seconds: summary.focusSeconds)))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.textMuted)
+            if summary.coins > 0 {
+                CoinBadge(amount: summary.coins, prefix: "+")
+            }
             TextField(loc("Session note (optional)"), text: $note, axis: .vertical)
                 .lineLimit(2...4)
                 .textFieldStyle(.roundedBorder)

@@ -7,6 +7,8 @@ struct FinishedSummary: Identifiable, Equatable {
     let focusSeconds: Int
     let completed: Bool
     let subjectName: String
+    let coins: Int
+    let planet: PlanetID
 }
 
 private struct ActiveSession: Codable {
@@ -148,18 +150,21 @@ final class FocusController {
         let completed = !e.endedEarly
         if (completed || focus >= 60), let context {
             let subject = fetchSubject(subjectID)
+            let planet = PlanetID(stored: defaults.string(forKey: SettingsKey.selectedPlanet))
             let session = FocusSession(subject: subject, startedAt: e.startedAt, endedAt: e.anchor,
                                        focusSeconds: focus, plannedSeconds: e.plannedFocusSeconds,
-                                       completed: completed, prayerPauses: e.prayerPauses)
+                                       completed: completed, prayerPauses: e.prayerPauses, planetID: planet.rawValue)
             context.insert(session)
             try? context.save()
-            finished = FinishedSummary(id: session.id, focusSeconds: focus, completed: completed, subjectName: subjectName)
+            finished = FinishedSummary(id: session.id, focusSeconds: focus, completed: completed, subjectName: subjectName,
+                                       coins: GardenRules.coins(forFocusSeconds: focus, completed: completed), planet: planet)
         }
         engine = nil
         lastSignature = ""
         feedback += 1
         persist()
         AudioService.shared.stop()
+        if completed, finished != nil, !isUITest { UISound.play("chime") }
         if !isUITest {
             NotificationService.shared.cancelAll()
             LiveActivityService.shared.endAll()
@@ -208,7 +213,7 @@ final class FocusController {
                 case .focus?:
                     return ScheduledAlert(date: stop.date, title: loc("Back to focus"), body: loc("Your break is over."))
                 case nil:
-                    return ScheduledAlert(date: stop.date, title: loc("Session complete"), body: loc("A new star is lit in your mind map."))
+                    return ScheduledAlert(date: stop.date, title: loc("Session complete"), body: loc("A new star joins your planet, and your garden grows."))
                 }
             }
         }

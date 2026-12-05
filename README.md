@@ -8,8 +8,9 @@ A prayer-aware study companion for iPhone. Arabic first, English too. Paid upfro
 - **Subjects** with time per subject, today / this week, 7-day chart, streaks.
 - **Daily planner**: lazy list, indexed day query, one-row reordering. Built for long lists.
 - **Review cards** per subject with SM-2 spaced repetition.
-- **Focus sounds**: rain, waves, deep noise, generated procedurally by `Scripts/make_sounds.py` (our own audio, CC0).
-- **Your mind**: every finished session lights a star. Stars gather by subject and connect into a constellation that grows with your hours.
+- **Focus sounds**: 10 loops (rain, ocean waves, morning birds, wind, crackling fire, café murmur, night crickets, sleepy breathing, brown and white noise) with tap-to-preview and volume, plus soft planting/coin/finish sounds. All generated procedurally by `Scripts/make_sounds.py` (our own audio, CC0).
+- **Planets**: choose between 7 bright planets (5 unlock with focus hours). Every finished session adds an orbiting sparkle to the planet you are growing; moons and glow come with time.
+- **Gardens**: tap a planet to land on it. 12 plots per planet for vegetables, fruit, fruit trees, date palms, flowers and roses. Focus minutes earn seed coins; plants grow with every focus minute after planting and never wilt.
 - **Settings**: prayer location, auto-pause/resume, Ramadan Isha, defaults, sound, haptics, privacy, support, erase all data.
 
 ## Build
@@ -24,13 +25,13 @@ open AnmiAqlak.xcodeproj
 
 CI (`.github/workflows/ci.yml`) runs on every push to `main`. It generates the project, builds for the iOS simulator, runs the unit and UI tests, and uploads App Store-style screenshots as the `screenshots` artifact.
 
-Core logic (timer engine, prayer schedule, SM-2, stats, mind-map layout) is plain Swift and also runs on Linux/Windows with `swift test`, via `Package.swift`.
+Core logic (timer engine, prayer schedule, SM-2, stats, planets and garden rules) is plain Swift and also runs on Linux/Windows with `swift test`, via `Package.swift`.
 
 ## Regenerating assets
 
 - Strings: edit `Scripts/strings_ar.py`, then run `python3 Scripts/build_strings.py` (it fails on any untranslated key).
-- Icon: `python3 Scripts/make_icon.py AnmiAqlak/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png`
-- Sounds: `python3 Scripts/make_sounds.py` (needs numpy and ffmpeg)
+- Icon: `python3 Scripts/make_icon.py` (prepares `Scripts/art/icon-source.jpg` as the 1024 px RGB AppIcon)
+- Sounds: `python3 Scripts/make_sounds.py` (needs numpy, scipy and ffmpeg)
 
 ## Identifiers
 
