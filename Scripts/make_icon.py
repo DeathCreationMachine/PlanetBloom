@@ -1,54 +1,50 @@
 #!/usr/bin/env python3
-"""Original placeholder app icon: a small constellation (seven lit nodes joined by fine lines,
-rising to the upper right) on an ink-indigo night square. No text, no plant, no flame.
-Colours come from brand tokens. Output: 1024x1024 PNG, no alpha (App Store requirement)."""
+"""Original app icon v2: flat, friendly, one bold motif on a soft light gradient.
+Motif: a big four-point spark with two smaller sparks rising from it, joined by thick rounded
+links, i.e. a constellation that is growing. Ink-indigo on cool paper (brand tokens).
+Output: 1024x1024 sRGB PNG, no alpha, square corners (iOS applies the mask)."""
 import math, sys
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
-S = 1024
+S, SS = 1024, 4
+W = S * SS
 out = sys.argv[1] if len(sys.argv) > 1 else "AppIcon.png"
-SKY, SKY_HIGH, ACCENT, LINK, STAR = (0x12, 0x14, 0x1C), (0x2C, 0x34, 0x80), (0x2C, 0x34, 0x80), (0xA7, 0xAE, 0xF0), (0xF4, 0xF5, 0xF8)
+TOP, BOT = (0xF7, 0xF8, 0xFC), (0xD9, 0xDE, 0xF4)
+INK, SOFT = (0x2C, 0x34, 0x80), (0x8A, 0x93, 0xE0)
 
-img = Image.new("RGB", (S, S), SKY)
-# radial glow from lower-left toward centre
-glow = Image.new("RGB", (S, S), SKY)
-gd = ImageDraw.Draw(glow)
-for r in range(900, 0, -6):
-    t = r / 900
-    c = tuple(int(SKY[i] + (SKY_HIGH[i] - SKY[i]) * (1 - t) ** 1.6) for i in range(3))
-    gd.ellipse((S * 0.42 - r, S * 0.58 - r, S * 0.42 + r, S * 0.58 + r), fill=c)
-img = glow
+img = Image.new("RGB", (W, W))
+px = ImageDraw.Draw(img)
+for y in range(W):
+    t = y / (W - 1)
+    px.line([(0, y), (W, y)], fill=tuple(round(TOP[i] + (BOT[i] - TOP[i]) * t) for i in range(3)))
 
-# faint dust
-d = ImageDraw.Draw(img)
-for i in range(90):
-    x = (i * 7919) % S
-    y = (i * 104729 + 333) % S
-    rr = 1 + (i % 3)
-    d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(60, 64, 90))
+def spark(cx, cy, r, k=3.0, n=360):
+    pts = []
+    for i in range(n):
+        t = 2 * math.pi * i / n
+        c, s = math.cos(t), math.sin(t)
+        pts.append((cx + r * math.copysign(abs(c) ** k, c), cy + r * math.copysign(abs(s) ** k, s)))
+    return pts
 
-nodes = [(0.20, 0.74), (0.33, 0.62), (0.30, 0.45), (0.47, 0.50), (0.58, 0.36), (0.70, 0.42), (0.80, 0.22)]
-pts = [(x * S, y * S) for x, y in nodes]
-links = [(0, 1), (1, 2), (1, 3), (2, 3), (3, 4), (4, 5), (5, 6), (4, 6)]
-
-lines = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-ld = ImageDraw.Draw(lines)
-for a, b in links:
-    ld.line([pts[a], pts[b]], fill=LINK + (150,), width=9)
-img.paste(lines, (0, 0), lines)
-
-halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-hd = ImageDraw.Draw(halo)
-sizes = [26, 30, 26, 38, 32, 30, 46]
-for (x, y), r in zip(pts, sizes):
-    hd.ellipse((x - r * 2.6, y - r * 2.6, x + r * 2.6, y + r * 2.6), fill=LINK + (90,))
-halo = halo.filter(ImageFilter.GaussianBlur(28))
-img.paste(halo, (0, 0), halo)
+big = (0.37 * W, 0.64 * W, 0.27 * W)
+mid = (0.70 * W, 0.39 * W, 0.12 * W)
+small = (0.79 * W, 0.20 * W, 0.07 * W)
 
 d = ImageDraw.Draw(img)
-for (x, y), r in zip(pts, sizes):
-    d.ellipse((x - r, y - r, x + r, y + r), fill=LINK)
-    d.ellipse((x - r * 0.5, y - r * 0.5, x + r * 0.5, y + r * 0.5), fill=STAR)
+def link(a, b, width, color):
+    d.line([a[:2], b[:2]], fill=color, width=int(width))
+    for p in (a, b):
+        d.ellipse((p[0] - width / 2, p[1] - width / 2, p[0] + width / 2, p[1] + width / 2), fill=color)
 
-img.save(out, "PNG")
+link(big, mid, 0.02 * W, SOFT)
+link(mid, small, 0.02 * W, SOFT)
+d.polygon(spark(*small), fill=SOFT)
+d.polygon(spark(*mid), fill=INK)
+d.polygon(spark(*big), fill=INK)
+# a small light dot in the heart of the big spark: the "mind" lit up
+r = 0.035 * W
+d.ellipse((big[0] - r, big[1] - r, big[0] + r, big[1] + r), fill=(0xF7, 0xF8, 0xFC))
+
+img = img.resize((S, S), Image.LANCZOS).convert("RGB")
+img.save(out, "PNG", icc_profile=None)
 print("wrote", out, img.size, img.mode)
