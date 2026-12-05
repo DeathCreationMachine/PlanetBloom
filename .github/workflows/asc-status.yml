@@ -1,0 +1,48 @@
+name: ASC build status
+
+# Read-only: lists the latest App Store Connect builds and their processing state.
+# Runs on Ubuntu (cheap minutes). Prints no secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query builds
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_ID: "6843440962"
+        run: |
+          pip install --quiet "pyjwt[crypto]" requests
+          python3 - << 'PY'
+          import base64, os, time, jwt, requests
+          raw = os.environ["ASC_KEY_P8"]
+          key = raw if "BEGIN PRIVATE KEY" in raw else base64.b64decode(raw).decode()
+          now = int(time.time())
+          token = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+                             key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+          r = requests.get("https://api.appstoreconnect.apple.com/v1/builds",
+                           params={"filter[app]": os.environ["APP_ID"], "sort": "-uploadedDate", "limit": 5,
+                                   "include": "preReleaseVersion",
+                                   "fields[builds]": "version,processingState,uploadedDate,usesNonExemptEncryption,expired"},
+                           headers={"Authorization": f"Bearer {token}"}, timeout=30)
+          print("HTTP", r.status_code)
+          r.raise_for_status()
+          d = r.json()
+          versions = {i["id"]: i["attributes"].get("version") for i in d.get("included", []) if i["type"] == "preReleaseVersions"}
+          lines = []
+          for b in d["data"]:
+              a = b["attributes"]
+              pv = versions.get(((b.get("relationships") or {}).get("preReleaseVersion") or {}).get("data", {}).get("id"), "?")
+              line = f"{pv} ({a['version']}): {a['processingState']}, uploaded {a['uploadedDate']}, nonExemptEncryption={a.get('usesNonExemptEncryption')}, expired={a.get('expired')}"
+              print(line); lines.append("- " + line)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### App Store Connect builds\n" + "\n".join(lines) + "\n")
+          PY
