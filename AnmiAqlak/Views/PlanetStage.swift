@@ -11,7 +11,7 @@ struct PlanetStage: View {
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
-            let r = side * 0.30
+            let r = side * 0.32
             TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion || locked)) { ctx in
                 let t = reduceMotion ? 0 : ctx.date.timeIntervalSinceReferenceDate
                 let breathe = 1 + 0.02 * sin(t * 2 * .pi / 4)
@@ -52,7 +52,7 @@ struct PlanetStage: View {
         let still = reduceMotion
         return Canvas { ctx, size in
             let cx = Double(size.width) / 2, cy = Double(size.height) / 2
-            let tilt = 0.36
+            let tilt = 0.42
             for s in sparkles {
                 let spin: Double = still ? 0 : t * 2 * Double.pi / s.period
                 let a: Double = s.angle + spin
@@ -61,15 +61,15 @@ struct PlanetStage: View {
                 let px: Double = cx + cos(a) * orbit
                 let py: Double = cy + sin(a) * orbit * tilt - r * 0.08
                 let p = CGPoint(x: px, y: py)
-                let tw: Double = still ? 1 : 0.6 + 0.4 * sin(t * 2.2 + s.twinkle * 6.28)
-                let depth: Double = front ? 1.15 : 0.8
-                let sz: Double = r * 0.07 * s.size * depth * tw
+                let tw: Double = still ? 1 : 0.75 + 0.25 * sin(t * 2.2 + s.twinkle * 6.28)
+                let depth: Double = front ? 1.2 : 0.9
+                let sz: Double = r * 0.10 * s.size * depth * tw
                 let color = Self.sparkleColors[Int(s.twinkle * 10) % Self.sparkleColors.count]
-                let haloOpacity: Double = 0.55 * (front ? 1 : 0.6)
+                let haloOpacity: Double = 0.7 * (front ? 1 : 0.7)
                 let halo = CGRect(x: px - sz * 2, y: py - sz * 2, width: sz * 4, height: sz * 4)
                 ctx.fill(Path(ellipseIn: halo),
                          with: .radialGradient(Gradient(colors: [color.opacity(haloOpacity), .clear]), center: p, startRadius: 0, endRadius: CGFloat(sz * 2)))
-                ctx.fill(Self.sparkle(at: p, size: CGFloat(sz)), with: .color(color.opacity(front ? 1 : 0.7)))
+                ctx.fill(Self.sparkle(at: p, size: CGFloat(sz)), with: .color(color.opacity(front ? 1 : 0.8)))
             }
             for m in 0..<moons {
                 let md = Double(m)
