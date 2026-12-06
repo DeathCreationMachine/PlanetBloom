@@ -43,6 +43,7 @@ struct OnboardingView: View {
                     .padding(.bottom, Theme.spaceS)
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("onboarding")
     }
 

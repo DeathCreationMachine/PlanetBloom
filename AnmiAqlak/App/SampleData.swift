@@ -23,8 +23,10 @@ enum SampleData {
             for n in 0..<perDay {
                 let subject = subjects[(day + n) % subjects.count]
                 let minutes = [25, 50, 45, 90, 30][(day + n) % 5]
-                let end = calendar.date(byAdding: .day, value: -day, to: calendar.startOfDay(for: now))!
+                var end = calendar.date(byAdding: .day, value: -day, to: calendar.startOfDay(for: now))!
                     .addingTimeInterval(Double(9 + n * 3) * 3600 + Double(minutes * 60))
+                // Early in the morning today's sessions would lie in the future: put them just before now.
+                if day == 0, end >= now { end = now.addingTimeInterval(-Double(30 + n * 60) * 60) }
                 guard end < now else { continue }
                 let session = FocusSession(subject: subject, startedAt: end.addingTimeInterval(Double(-minutes * 60)), endedAt: end,
                                            focusSeconds: minutes * 60, plannedSeconds: minutes * 60, completed: (day + n) % 7 != 3, prayerPauses: n,
