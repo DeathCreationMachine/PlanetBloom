@@ -7,7 +7,7 @@ enum SampleData {
     @MainActor
     @discardableResult
     static func seed(into context: ModelContext, scenario: String, now: Date = .now) -> [Subject] {
-        guard scenario != "empty" else { return [] }
+        guard scenario != "empty", scenario != "onboarding" else { return [] }
         let ar = isArabicUI
         let names = ar ? ["رياضيات", "فيزياء", "لغة إنجليزية", "كيمياء"] : ["Mathematics", "Physics", "English", "Chemistry"]
         let subjects = names.enumerated().map { i, name in

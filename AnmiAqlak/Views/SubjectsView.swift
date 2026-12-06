@@ -3,12 +3,21 @@ import SwiftData
 import SwiftUI
 
 struct SubjectsView: View {
+    @AppStorage(SettingsKey.selectedPlanet) private var planetRaw = PlanetID.verdant.rawValue
     @Environment(\.modelContext) private var context
     @Query(filter: #Predicate<Subject> { !$0.archived }, sort: \Subject.createdAt) private var subjects: [Subject]
     @Query(sort: \FocusSession.endedAt) private var sessions: [FocusSession]
     @Query(sort: \ReviewCard.dueAt) private var cards: [ReviewCard]
     @State private var showingAdd = false
     @State private var newName = ""
+
+    private func shareCard(records: [SessionRecord], now: Date) -> WeekShareCard {
+        let planet = PlanetID(stored: planetRaw)
+        return WeekShareCard(planet: planet,
+                             weekSeconds: StudyStats.weekSeconds(now: now, records),
+                             streak: StudyStats.streak(now: now, records),
+                             stars: PlanetLife.build(planet: planet, sessions: records).sessions)
+    }
 
     var body: some View {
         NavigationStack {
@@ -24,6 +33,17 @@ struct SubjectsView: View {
                     }
                     .listRowInsets(EdgeInsets())
                     .listRowBackground(Color.clear)
+                }
+                if !records.isEmpty, let card = shareCard(records: records, now: now).image() {
+                    Section {
+                        ShareLink(item: card, preview: SharePreview(loc("My study week"), image: card)) {
+                            Label(loc("Share my week"), systemImage: "square.and.arrow.up")
+                                .font(.headline)
+                                .foregroundStyle(Theme.accent)
+                        }
+                        .accessibilityIdentifier("shareWeek")
+                    }
+                    .listRowBackground(Theme.surface)
                 }
                 if due > 0 {
                     Section {

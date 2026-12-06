@@ -31,6 +31,8 @@ struct AnmiAqlakApp: App {
         let isUITest = scenario != nil
         if isUITest, let id = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: id)
+            // UI tests start inside the app, except the one that walks through onboarding.
+            UserDefaults.standard.set(scenario != "onboarding", forKey: SettingsKey.onboarded)
         }
         do {
             container = try AppSchema.container(inMemory: isUITest)
@@ -68,6 +70,7 @@ struct AnmiAqlakApp: App {
 
 struct RootView: View {
     @Environment(AppRouter.self) private var router
+    @AppStorage(SettingsKey.onboarded) private var onboarded = false
 
     var body: some View {
         @Bindable var router = router
@@ -79,5 +82,11 @@ struct RootView: View {
             Tab(loc("Settings"), systemImage: "gearshape", value: AppTab.settings) { SettingsView() }
         }
         .tint(Theme.accent)
+        .fullScreenCover(isPresented: Binding(get: { !onboarded }, set: { if !$0 { onboarded = true } })) {
+            OnboardingView {
+                router.tab = .focus
+                onboarded = true
+            }
+        }
     }
 }

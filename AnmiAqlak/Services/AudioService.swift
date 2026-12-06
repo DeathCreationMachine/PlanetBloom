@@ -14,7 +14,7 @@ enum FocusSound: String, CaseIterable, Identifiable {
         case .birds: loc("Morning birds")
         case .wind: loc("Wind")
         case .fire: loc("Crackling fire")
-        case .cafe: loc("Café murmur")
+        case .cafe: loc("Coffee shop")
         case .night: loc("Night crickets")
         case .sleepy: loc("Sleepy breathing")
         case .deep: loc("Brown noise")

@@ -3,6 +3,8 @@
 
 Everything here is synthesised from random noise and sine waves by this script: no recordings,
 no samples, no third-party audio. Released CC0 together with the app (see brand/audio-licenses.md).
+The café and night ambiences are the exception: they are mixed from CC0 field recordings by
+Scripts/make_recorded_sounds.py (cafe() and night() below are the old synthetic versions, unused).
 
 Ambiences: 30 s seamless loops (the 2 s tail is cross-faded into the head), mono 22.05 kHz,
 IMA4 ADPCM in CAF (gapless looping with AVAudioPlayer, ~350 KB each).
@@ -235,8 +237,9 @@ def write(name, y):
 
 if __name__ == "__main__":
     ambiences = {"rain": rain, "waves": waves, "deep": deep, "white": white_noise, "wind": wind,
-                 "birds": birds, "fire": fire, "cafe": cafe, "night": night, "sleepy": sleepy}
-    levels = {"white": -23.0, "sleepy": -23.0, "night": -22.0, "deep": -21.0}
+                 "birds": birds, "fire": fire, "sleepy": sleepy}
+    # focus-cafe and focus-night are mixed from CC0 recordings by Scripts/make_recorded_sounds.py.
+    levels = {"white": -23.0, "sleepy": -23.0, "deep": -21.0}
     for name, fn in ambiences.items():
         write(f"focus-{name}", master(loop(fn()), target=levels.get(name, -20.0)))
     for name, fn in {"plant": sfx_plant, "coin": sfx_coin, "chime": sfx_chime}.items():

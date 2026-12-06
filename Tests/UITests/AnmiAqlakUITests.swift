@@ -36,42 +36,43 @@ final class AnmiAqlakUITests: XCTestCase {
     func testCaptureScreenshots() {
         continueAfterFailure = true
         for language in ["ar", "en"] {
-            let suffix = language == "ar" ? "" : "_en"
-            let n = language == "ar" ? 0 : 20
+            let p = "v3_\(language)_"
 
-            // Living planet, then the picker on another planet, then its garden and the seed shop.
+            // Planets: the living planet, another planet in the picker, its garden, the seed shop, a fresh seed.
             var app = launch("seed", tab: "planets", language: language)
-            waitAndCapture(app, "planetCarousel", String(format: "v2_%02d_living_planet%@", 2 + n, suffix))
-            if language == "ar" {
-                element(app, "chip_dune").tap()
-                waitAndCapture(app, "planetName", String(format: "v2_%02d_planet_picker", 1))
-                element(app, "chip_verdant").tap()
-                sleep(1)
-            }
+            waitAndCapture(app, "planetCarousel", p + "01_living_planet")
+            element(app, "chip_dune").tap()
+            waitAndCapture(app, "planetName", p + "02_planet_picker")
+            element(app, "chip_verdant").tap()
+            sleep(1)
             element(app, "openGarden").tap()
-            waitAndCapture(app, "gardenGrid", String(format: "v2_%02d_garden%@", 3 + n, suffix))
-            if language == "ar" {
-                element(app, "plot_3").tap()
-                waitAndCapture(app, "seed_carrot", "v2_04_seed_shop")
-                element(app, "seed_carrot").tap()
-                sleep(2)
-                capture(app, "v2_04b_planted")
-            }
+            waitAndCapture(app, "gardenGrid", p + "03_garden")
+            element(app, "plot_3").tap()
+            waitAndCapture(app, "seed_carrot", p + "04_seed_shop")
+            element(app, "seed_carrot").tap()
+            sleep(2)
+            capture(app, p + "05_planted")
             app.terminate()
-            if language == "en" { break }
 
             let rest: [(String, String, String, String)] = [
-                ("seed", "focus", "growingCard", "v2_05_focus_setup"),
-                ("running", "focus", "sessionTimer", "v2_06_focus_running"),
-                ("prayer", "focus", "prayerCard", "v2_07_prayer_pause"),
-                ("seed", "plan", "plannerList", "v2_09_planner"),
-                ("seed", "subjects", "subjectRow", "v2_10_subjects"),
-                ("seed", "settings", "settingsForm", "v2_12_settings")
+                ("seed", "focus", "growingCard", p + "06_focus_setup"),
+                ("running", "focus", "sessionTimer", p + "08_focus_running"),
+                ("prayer", "focus", "prayerCard", p + "09_prayer_pause"),
+                ("seed", "subjects", "subjectRow", p + "10_subjects"),
+                ("seed", "plan", "plannerList", p + "12_planner"),
+                ("seed", "settings", "settingsForm", p + "13_settings")
             ]
             for (scenario, tab, key, name) in rest {
                 app = launch(scenario, tab: tab, language: language)
                 waitAndCapture(app, key, name)
-                if name == "v2_10_subjects" {
+                if name.hasSuffix("06_focus_setup") {
+                    let sleepy = element(app, "sound_cafe")
+                    for _ in 0..<6 where !(sleepy.exists && sleepy.isHittable) { app.swipeUp() }
+                    if sleepy.exists { sleepy.tap() }
+                    sleep(1)
+                    capture(app, p + "07_sounds")
+                }
+                if name.hasSuffix("10_subjects") {
                     let banner = element(app, "dueBanner")
                     if banner.waitForExistence(timeout: 5) {
                         banner.tap()
@@ -79,24 +80,36 @@ final class AnmiAqlakUITests: XCTestCase {
                         if show.waitForExistence(timeout: 5) {
                             show.tap()
                             _ = element(app, "cardAnswer").waitForExistence(timeout: 5)
-                            capture(app, "v2_11_review")
+                            capture(app, p + "11_review")
                         }
                     }
                 }
-                if name == "v2_05_focus_setup" {
-                    let sleepy = element(app, "sound_sleepy")
-                    for _ in 0..<6 where !(sleepy.exists && sleepy.isHittable) { app.swipeUp() }
-                    if sleepy.exists { sleepy.tap() }
-                    sleep(1)
-                    capture(app, "v2_08_sounds")
-                }
                 app.terminate()
             }
+
+            // First launch.
+            app = launch("onboarding", tab: "focus", language: language)
+            waitAndCapture(app, "onboardingNext", p + "00_onboarding")
+            app.terminate()
         }
-        // English: the focus timer too.
-        let app = launch("running", tab: "focus", language: "en")
-        waitAndCapture(app, "sessionTimer", "v2_24_focus_running_en")
+    }
+
+    @MainActor
+    func testOnboardingLeadsToTheFirstSession() {
+        let app = launch("onboarding", tab: "focus", language: "en")
+        let next = element(app, "onboardingNext")
+        XCTAssertTrue(next.waitForExistence(timeout: 20))
+        next.tap()
+        next.tap()
+        XCTAssertTrue(element(app, "onboardingCity").waitForExistence(timeout: 5))
+        next.tap()
+        XCTAssertTrue(element(app, "startSession").waitForExistence(timeout: 10), "onboarding should close onto the Focus tab")
         app.terminate()
+        // Shown once only.
+        let again = XCUIApplication()
+        again.launchArguments = ["-AppleLanguages", "(en)"]
+        again.launch()
+        XCTAssertFalse(element(again, "onboarding").waitForExistence(timeout: 3))
     }
 
     @MainActor

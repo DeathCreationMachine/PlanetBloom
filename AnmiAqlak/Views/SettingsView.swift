@@ -43,7 +43,7 @@ struct SettingsView: View {
             .confirmationDialog(loc("Erase all data?"), isPresented: $confirmErase, titleVisibility: .visible) {
                 Button(loc("Erase everything"), role: .destructive, action: eraseAll)
             } message: {
-                Text(loc("This deletes your subjects, sessions, tasks and cards from this iPhone. It cannot be undone."))
+                Text(loc("This deletes your subjects, sessions, tasks, cards and gardens from this iPhone. It cannot be undone."))
             }
         }
     }
@@ -166,6 +166,8 @@ struct SettingsView: View {
             if let email = info["AASupportEmail"] as? String, let url = URL(string: "mailto:\(email)") {
                 Link(loc("Email us"), destination: url)
             }
+            NavigationLink(loc("Credits")) { CreditsView() }
+                .accessibilityIdentifier("creditsLink")
         }
     }
 

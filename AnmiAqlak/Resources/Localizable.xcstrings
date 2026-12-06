@@ -493,6 +493,17 @@
         }
       }
     },
+    "Anmi Aqlak · focus that pauses for prayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنمِ عقلك · تركيز يتوقف عند الأذان"
+          }
+        }
+      }
+    },
     "Answer": {
       "extractionState": "manual",
       "localizations": {
@@ -533,6 +544,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "العصر"
+          }
+        }
+      }
+    },
+    "At the adhan your session pauses on its own and resumes after prayer. Prayer time never eats your breaks.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند الأذان تتوقف جلستك وحدها وتكمل بعد الصلاة، ووقت الصلاة لا يُحسب من استراحاتك."
           }
         }
       }
@@ -658,17 +680,6 @@
         }
       }
     },
-    "Café murmur": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "همهمة المقهى"
-          }
-        }
-      }
-    },
     "Cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -735,6 +746,28 @@
         }
       }
     },
+    "Coffee shop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أجواء المقهى"
+          }
+        }
+      }
+    },
+    "Coffee shop sound": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوت المقهى"
+          }
+        }
+      }
+    },
     "Cosy volcanoes and glowing rivers.": {
       "extractionState": "manual",
       "localizations": {
@@ -764,6 +797,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "طقطقة النار"
+          }
+        }
+      }
+    },
+    "Credits": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكر وحقوق"
           }
         }
       }
@@ -999,6 +1043,28 @@
         }
       }
     },
+    "Every session you finish adds a star around it. Seven planets to discover as your hours grow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل جلسة تكملها تضيف نجمة حوله، وسبعة كواكب تنتظرك كلما زادت ساعاتك."
+          }
+        }
+      }
+    },
+    "Everything else": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل ما سوى ذلك"
+          }
+        }
+      }
+    },
     "Everything here is fully grown. Tap a plant to harvest it.": {
       "extractionState": "manual",
       "localizations": {
@@ -1043,6 +1109,17 @@
         }
       }
     },
+    "Finish a focus session here to add your first star.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل جلسة تركيز هنا لتضيف أول نجمة."
+          }
+        }
+      }
+    },
     "Flowers and roses": {
       "extractionState": "manual",
       "localizations": {
@@ -1072,6 +1149,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "تركيز %lld من %lld"
+          }
+        }
+      }
+    },
+    "Focus grows a garden": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تركيزك يُنبت حديقة"
+          }
+        }
+      }
+    },
+    "Focus minutes earn seeds. Plant vegetables, fruit trees, date palms and roses: they grow while you study, and nothing ever wilts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دقائق التركيز تمنحك بذورًا. اغرس خضارًا وأشجار فاكهة ونخيلًا وورودًا، تكبر وأنت تذاكر، ولا شيء يذبل أبدًا."
           }
         }
       }
@@ -1472,6 +1571,17 @@
         }
       }
     },
+    "My study week": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسبوعي في المذاكرة"
+          }
+        }
+      }
+    },
     "Nebula": {
       "extractionState": "manual",
       "localizations": {
@@ -1501,6 +1611,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "مادة جديدة"
+          }
+        }
+      }
+    },
+    "Next": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
           }
         }
       }
@@ -1556,6 +1677,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "صراصير الليل"
+          }
+        }
+      }
+    },
+    "Night crickets sound": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوت صراصير الليل"
           }
         }
       }
@@ -1758,6 +1890,17 @@
         }
       }
     },
+    "Planets, plants and the icon are original art made for this app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكواكب والنبتات والأيقونة رسوم أصلية صُممت لهذا التطبيق."
+          }
+        }
+      }
+    },
     "Planned": {
       "extractionState": "manual",
       "localizations": {
@@ -1791,6 +1934,17 @@
         }
       }
     },
+    "Prayer comes first": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصلاة أولًا"
+          }
+        }
+      }
+    },
     "Prayer pause": {
       "extractionState": "manual",
       "localizations": {
@@ -1809,6 +1963,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "أوقات الصلاة حسب"
+          }
+        }
+      }
+    },
+    "Prayer times: Adhan by Batoul Apps (MIT licence)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقات الصلاة: مكتبة Adhan من Batoul Apps (رخصة MIT)"
           }
         }
       }
@@ -1853,6 +2018,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "التقدم نحو مستوى الازدهار التالي"
+          }
+        }
+      }
+    },
+    "Public-domain (CC0) recordings from Freesound, mixed for this app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيلات من الملكية العامة (CC0) من موقع Freesound، مُزجت لهذا التطبيق."
           }
         }
       }
@@ -2088,6 +2264,17 @@
         }
       }
     },
+    "Share my week": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك أسبوعي"
+          }
+        }
+      }
+    },
     "Show answer": {
       "extractionState": "manual",
       "localizations": {
@@ -2095,6 +2282,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "أظهر الجواب"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطٍّ"
           }
         }
       }
@@ -2172,6 +2370,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "النجوم"
+          }
+        }
+      }
+    },
+    "Start focusing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ التركيز"
           }
         }
       }
@@ -2286,6 +2495,17 @@
         }
       }
     },
+    "The other sounds are synthesised for this app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بقية الأصوات مُولّدة خصيصًا لهذا التطبيق."
+          }
+        }
+      }
+    },
     "The prayer pause is over. Your session has resumed.": {
       "extractionState": "manual",
       "localizations": {
@@ -2297,13 +2517,13 @@
         }
       }
     },
-    "This deletes your subjects, sessions, tasks and cards from this iPhone. It cannot be undone.": {
+    "This deletes your subjects, sessions, tasks, cards and gardens from this iPhone. It cannot be undone.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سيحذف هذا موادك وجلساتك ومهامك وبطاقاتك من هذا الآيفون، ولا يمكن التراجع."
+            "value": "سيحذف هذا موادك وجلساتك ومهامك وبطاقاتك وحدائقك من هذا الآيفون، ولا يمكن التراجع."
           }
         }
       }
@@ -2612,6 +2832,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "انتهت استراحتك."
+          }
+        }
+      }
+    },
+    "Your own little planet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كوكبك الصغير"
           }
         }
       }

@@ -153,9 +153,15 @@ struct PlanetsView: View {
                     StatTile(title: loc("Moons"), value: life.moons.formatted())
                     StatTile(title: loc("Bloom level"), value: life.bloomLevel.formatted())
                 }
-                ProgressView(value: life.progressToNextBloom)
-                    .tint(Theme.accent)
-                    .accessibilityLabel(loc("Progress to the next bloom level"))
+                if life.sessions == 0 {
+                    Label(loc("Finish a focus session here to add your first star."), systemImage: "sparkles")
+                        .font(.footnote.weight(.medium)).foregroundStyle(Theme.accent)
+                        .accessibilityIdentifier("firstStarHint")
+                } else {
+                    ProgressView(value: life.progressToNextBloom)
+                        .tint(Theme.accent)
+                        .accessibilityLabel(loc("Progress to the next bloom level"))
+                }
                 HStack(spacing: Theme.spaceS) {
                     if planet != selected {
                         Button(loc("Grow here")) { selectedRaw = planet.rawValue }

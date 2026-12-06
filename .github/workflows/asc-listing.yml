@@ -1,0 +1,59 @@
+name: ASC listing
+
+# Fills the version 1.0 listing (texts, categories, age rating, screenshots, build) through the
+# App Store Connect API. Ubuntu only. Prints no secrets. Never sets price or submits for review.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "inspect (read only) or apply"
+        required: true
+        default: "inspect"
+      build_number:
+        description: "Build to attach to version 1.0"
+        required: false
+        default: "3"
+      ci_run_id:
+        description: "CI run whose 'screenshots' artifact to upload"
+        required: false
+        default: ""
+      ar_shots:
+        description: "Comma-separated screenshot names (no .png) for ar-SA, in order"
+        required: false
+        default: ""
+      en_shots:
+        description: "Comma-separated screenshot names (no .png) for en-US, in order"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch screenshots
+        if: inputs.mode == 'apply' && inputs.ci_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.ci_run_id }}" -R "${{ github.repository }}" -n screenshots -D shots-raw
+          mkdir -p shots && find shots-raw -name '*.png' -exec cp {} shots/ \;
+          ls shots | head -60
+      - name: Listing
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install --quiet "pyjwt[crypto]" requests pillow
+          if [ "${{ inputs.mode }}" = "apply" ]; then
+            python3 ci/asc_listing.py apply --build "${{ inputs.build_number }}" --shots-dir shots \
+              --ar "${{ inputs.ar_shots }}" --en "${{ inputs.en_shots }}"
+          else
+            python3 ci/asc_listing.py inspect
+          fi
