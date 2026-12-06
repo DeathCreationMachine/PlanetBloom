@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedurally generated focus ambiences and UI sounds for Anmi Aqlak.
+"""Procedurally generated focus ambiences and UI sounds for PlanetBloom (ثمراتي).
 
 Everything here is synthesised from random noise and sine waves by this script: no recordings,
 no samples, no third-party audio. Released CC0 together with the app (see brand/audio-licenses.md).

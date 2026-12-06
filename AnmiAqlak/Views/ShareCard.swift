@@ -21,7 +21,7 @@ struct WeekShareCard: View {
                     stat(loc("%lld days", streak), loc("Streak"))
                     stat(stars.formatted(), loc("Stars"))
                 }
-                Text(loc("Anmi Aqlak · focus that pauses for prayer")).font(.system(size: 22, weight: .semibold, design: .rounded))
+                Text(loc("PlanetBloom · focus that pauses for prayer")).font(.system(size: 22, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.85))
             }
             .padding(48)

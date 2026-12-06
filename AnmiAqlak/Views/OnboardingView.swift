@@ -13,6 +13,11 @@ struct OnboardingView: View {
         ZStack {
             SpaceBackdrop()
             VStack(spacing: Theme.spaceL) {
+                Label(loc("PlanetBloom"), systemImage: "leaf.fill")
+                    .font(.title3.weight(.bold)).fontDesign(.rounded)
+                    .foregroundStyle(.white)
+                    .padding(.top, Theme.spaceL)
+                    .accessibilityAddTraits(.isHeader)
                 TabView(selection: $page) {
                     planetsPage.tag(0)
                     gardenPage.tag(1)

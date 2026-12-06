@@ -1,4 +1,4 @@
-# أنمِ عقلك · Anmi Aqlak
+# ثمراتي · PlanetBloom (repo and bundle id: AnmiAqlak)
 
 A prayer-aware study companion for iPhone. Arabic first, English too. Paid upfront (SAR 3.99), no ads, no subscription, no account, no data collection.
 

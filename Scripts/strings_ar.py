@@ -2,7 +2,8 @@
 # Run: python3 Scripts/build_strings.py  (regenerates the catalog and checks every loc("…") key)
 AR = {
  "Finish a focus session here to add your first star.": "أكمل جلسة تركيز هنا لتضيف أول نجمة.",
- "Anmi Aqlak · focus that pauses for prayer": "أنمِ عقلك · تركيز يتوقف عند الأذان",
+ "PlanetBloom · focus that pauses for prayer": "ثمراتي · تركيز يتوقف عند الأذان",
+ "PlanetBloom": "ثمراتي",
  "At the adhan your session pauses on its own and resumes after prayer. Prayer time never eats your breaks.": "عند الأذان تتوقف جلستك وحدها وتكمل بعد الصلاة، ووقت الصلاة لا يُحسب من استراحاتك.",
  "Coffee shop": "أجواء المقهى",
  "Coffee shop sound": "صوت المقهى",
@@ -261,7 +262,7 @@ EN_PLURAL = {
 }
 
 INFOPLIST = {
- "CFBundleDisplayName": {"en": "Anmi Aqlak", "ar": "أنمِ عقلك"},
+ "CFBundleDisplayName": {"en": "PlanetBloom", "ar": "ثمراتي"},
  "NSLocationWhenInUseUsageDescription": {
    "en": "Your location is used only on this iPhone to calculate prayer times, so your study session can pause at the adhan. It is never sent anywhere.",
    "ar": "يُستخدم موقعك على هذا الآيفون فقط لحساب أوقات الصلاة، كي تتوقف جلسة المذاكرة عند الأذان. لا يُرسل إلى أي مكان."},

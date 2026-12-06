@@ -32,7 +32,7 @@ struct SettingsView: View {
                 Section {
                     Button(loc("Erase all data"), role: .destructive) { confirmErase = true }
                 } footer: {
-                    Text(loc("Version %@", version))
+                    Text(loc("PlanetBloom") + " · " + loc("Version %@", version))
                 }
             }
             .scrollContentBackground(.hidden)

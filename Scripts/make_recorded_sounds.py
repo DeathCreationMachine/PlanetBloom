@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Café and night ambiences for Anmi Aqlak, mixed from CC0 (public-domain) field recordings.
+"""Café and night ambiences for PlanetBloom (ثمراتي), mixed from CC0 (public-domain) field recordings.
 
 Sources are listed in Scripts/audio_sources.json (Freesound page, author, licence: all CC0 1.0,
 checked on each page). This script downloads the public previews into a cache, cuts the parts

@@ -493,17 +493,6 @@
         }
       }
     },
-    "Anmi Aqlak · focus that pauses for prayer": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أنمِ عقلك · تركيز يتوقف عند الأذان"
-          }
-        }
-      }
-    },
     "Answer": {
       "extractionState": "manual",
       "localizations": {
@@ -1875,6 +1864,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "المهام"
+          }
+        }
+      }
+    },
+    "PlanetBloom": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثمراتي"
+          }
+        }
+      }
+    },
+    "PlanetBloom · focus that pauses for prayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثمراتي · تركيز يتوقف عند الأذان"
           }
         }
       }
