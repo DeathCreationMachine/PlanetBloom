@@ -1,0 +1,32 @@
+name: ASC build icons
+
+# Read-only: downloads each build's iconAssetToken image. Ubuntu only. Prints no secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch build icons
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APP_ID: "6843440962"
+        run: |
+          pip install --quiet "pyjwt[crypto]" requests
+          python3 ci/asc_icons.py
+          ls -la build-icons || true
+      - name: Upload icons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-icons
+          path: build-icons/
+          if-no-files-found: warn

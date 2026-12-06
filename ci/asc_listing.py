@@ -217,11 +217,47 @@ def apply(build_number, shots_dir, shots):
         log(f"Attach build {build_number} to version 1.0: {'ok' if r is not None else 'FAILED'}")
     log("Not touched on purpose: price, App Privacy, in-app purchases, testers, review submission.")
 
+
+def apply_urls():
+    """Update only the privacy, support and (if set) marketing URLs. Touches nothing else."""
+    app, info, version = state()
+    existing = get(f"/v1/appInfos/{info['id']}/appInfoLocalizations")["data"]
+    for locale in LOCALES:
+        L = listing(locale)
+        cur = next((l for l in existing if l["attributes"]["locale"] == locale), None)
+        if not cur:
+            log(f"App info {locale}: missing, not creating in urls mode")
+            continue
+        r = call("PATCH", f"/v1/appInfoLocalizations/{cur['id']}",
+                 json={"data": {"type": "appInfoLocalizations", "id": cur["id"],
+                                "attributes": {"privacyPolicyUrl": L["privacy_url"]}}})
+        log(f"Privacy URL {locale}: {'ok' if r is not None else 'FAILED'} -> {L['privacy_url']}")
+    if not version:
+        log("No iOS version 1.0, cannot set support URL"); return
+    vlocs = get(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")["data"]
+    for locale in LOCALES:
+        L = listing(locale)
+        cur = next((l for l in vlocs if l["attributes"]["locale"] == locale), None)
+        if not cur:
+            log(f"Store text {locale}: missing, not creating in urls mode")
+            continue
+        attrs = {"supportUrl": L["support_url"]}
+        if L.get("marketing_url"):
+            attrs["marketingUrl"] = L["marketing_url"]
+        r = call("PATCH", f"/v1/appStoreVersionLocalizations/{cur['id']}",
+                 json={"data": {"type": "appStoreVersionLocalizations", "id": cur["id"], "attributes": attrs}})
+        log(f"Support URL {locale}: {'ok' if r is not None else 'FAILED'} -> {L['support_url']}"
+            + (f"; marketing {L['marketing_url']}" if L.get("marketing_url") else "; marketing URL left unset"))
+    log("Not touched on purpose: name, text, screenshots, categories, age rating, build, price, App Privacy, review submission.")
+
 if __name__ == "__main__":
     mode = sys.argv[1]
     try:
         if mode == "inspect":
             inspect()
+        elif mode == "urls":
+            apply_urls()
+            print("--- after ---"); inspect()
         else:
             arg = lambda k, d="": sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
             shots = {"ar-SA": [s for s in arg("--ar").split(",") if s], "en-US": [s for s in arg("--en").split(",") if s]}

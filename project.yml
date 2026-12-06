@@ -25,8 +25,8 @@ settings:
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
-    AA_PRIVACY_POLICY_URL: https://peacewinup.github.io/AnmiAqlak/privacy.html
-    AA_SUPPORT_URL: https://peacewinup.github.io/AnmiAqlak/support.html
+    AA_PRIVACY_POLICY_URL: https://peacewinup.github.io/PlanetBloom/privacy.html
+    AA_SUPPORT_URL: https://peacewinup.github.io/PlanetBloom/support.html
     AA_SUPPORT_EMAIL: "squidsaifsupport@gmail.com"
 targets:
   AnmiAqlak:

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "inspect (read only) or apply"
+        description: "inspect (read only), urls (privacy/support/marketing URLs only), or apply"
         required: true
         default: "inspect"
       build_number:
@@ -54,6 +54,8 @@ jobs:
           if [ "${{ inputs.mode }}" = "apply" ]; then
             python3 ci/asc_listing.py apply --build "${{ inputs.build_number }}" --shots-dir shots \
               --ar "${{ inputs.ar_shots }}" --en "${{ inputs.en_shots }}"
+          elif [ "${{ inputs.mode }}" = "urls" ]; then
+            python3 ci/asc_listing.py urls
           else
             python3 ci/asc_listing.py inspect
           fi
