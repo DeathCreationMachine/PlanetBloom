@@ -99,6 +99,7 @@ ENUM_FIELDS = {"alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimul
                "violenceRealistic", "violenceRealisticProlongedGraphicOrSadistic"}
 BOOL_FIELDS = {"gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat", "parentalControls", "ageAssurance",
                "userGeneratedContent", "advertising", "healthOrWellnessTopics", "seventeenPlus"}
+GUESS_FIELDS = {"datingAndRelationships", "sharedLocation", "socialMedia", "socialMediaAgeRestricted"}
 
 def age_rating(info_id):
     ar = get(f"/v1/appInfos/{info_id}/ageRatingDeclaration")
@@ -107,9 +108,24 @@ def age_rating(info_id):
     attrs = {k: "NONE" for k in cur if k in ENUM_FIELDS}
     attrs.update({k: False for k in cur if k in BOOL_FIELDS})
     unknown = sorted(k for k in cur if k not in ENUM_FIELDS | BOOL_FIELDS)
-    r = call("PATCH", f"/v1/ageRatingDeclarations/{ar['data']['id']}",
-             json={"data": {"type": "ageRatingDeclarations", "id": ar["data"]["id"], "attributes": attrs}})
-    log(f"Age rating: {'set all content to NONE / No' if r is not None else 'FAILED'} ({len(attrs)} answers); left untouched: {unknown}")
+    # Newer questions whose type isn't documented yet: try "No" (false), switch to "NONE" if refused.
+    guess = [k for k in unknown if k in GUESS_FIELDS]
+    attrs.update({k: False for k in guess})
+    unknown = [k for k in unknown if k not in GUESS_FIELDS]
+    r = None
+    for attempt in range(len(guess) + 1):
+        resp = S.patch(f"{API}/v1/ageRatingDeclarations/{ar['data']['id']}", headers={"Authorization": f"Bearer {token()}"}, timeout=60,
+                       json={"data": {"type": "ageRatingDeclarations", "id": ar["data"]["id"], "attributes": attrs}})
+        if resp.status_code < 300:
+            r = resp; break
+        text = resp.text
+        flip = [k for k in guess if k in text]
+        if not flip:
+            log(f"  ! age rating PATCH -> {resp.status_code} {text[:600]}"); break
+        for k in flip:
+            attrs[k] = "NONE" if attrs[k] is False else False
+    log(f"Age rating: {'set all content to NONE / No' if r is not None else 'FAILED'} ({len(attrs)} answers: "
+        + ", ".join(f"{k}={attrs[k]}" for k in guess) + f"); left untouched: {unknown}")
 
 def upload_shots(loc_id, locale, files):
     sets = get(f"/v1/appStoreVersionLocalizations/{loc_id}/appScreenshotSets?include=appScreenshots")
