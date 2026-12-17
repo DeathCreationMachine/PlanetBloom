@@ -17,7 +17,7 @@ from scipy import signal
 SR, DUR, FADE = 22050, 30, 2
 N = SR * (DUR + FADE)
 rng = np.random.default_rng(20261206)
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "AnmiAqlak", "Resources", "Sounds")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "PlanetBloom", "Resources", "Sounds")
 WAV_DIR = sys.argv[sys.argv.index("--wav") + 1] if "--wav" in sys.argv else None
 t = np.arange(N) / SR
 

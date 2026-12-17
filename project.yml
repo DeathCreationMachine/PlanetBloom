@@ -1,4 +1,4 @@
-name: AnmiAqlak
+name: PlanetBloom
 options:
   bundleIdPrefix: com.khalidsaif
   deploymentTarget:
@@ -29,11 +29,11 @@ settings:
     AA_SUPPORT_URL: https://peacewinup.github.io/PlanetBloom/support.html
     AA_SUPPORT_EMAIL: "squidsaifsupport@gmail.com"
 targets:
-  AnmiAqlak:
+  PlanetBloom:
     type: application
     platform: iOS
     sources:
-      - path: AnmiAqlak
+      - path: PlanetBloom
       - path: Shared
     dependencies:
       - package: Adhan
@@ -42,8 +42,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.khalidsaif.anmiaqlak
         TARGETED_DEVICE_FAMILY: "1"
-        PRODUCT_NAME: AnmiAqlak
-        INFOPLIST_FILE: AnmiAqlak/Info.plist
+        PRODUCT_NAME: PlanetBloom
+        INFOPLIST_FILE: PlanetBloom/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ENABLE_PREVIEWS: YES
@@ -61,44 +61,44 @@ targets:
         INFOPLIST_FILE: FocusActivity/Info.plist
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
-  AnmiAqlakTests:
+  PlanetBloomTests:
     type: bundle.unit-test
     platform: iOS
     sources:
       - path: Tests/UnitTests
     dependencies:
-      - target: AnmiAqlak
+      - target: PlanetBloom
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.khalidsaif.anmiaqlak.tests
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: YES
-  AnmiAqlakUITests:
+  PlanetBloomUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - path: Tests/UITests
     dependencies:
-      - target: AnmiAqlak
+      - target: PlanetBloom
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.khalidsaif.anmiaqlak.uitests
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: AnmiAqlak
+        TEST_TARGET_NAME: PlanetBloom
 schemes:
-  AnmiAqlak:
+  PlanetBloom:
     build:
       targets:
-        AnmiAqlak: all
+        PlanetBloom: all
         FocusActivity: all
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - name: AnmiAqlakTests
-        - name: AnmiAqlakUITests
+        - name: PlanetBloomTests
+        - name: PlanetBloomUITests
     profile:
       config: Release
     analyze:

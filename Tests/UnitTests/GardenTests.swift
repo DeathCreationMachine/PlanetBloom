@@ -1,8 +1,8 @@
 import XCTest
-#if canImport(AnmiCore)
-@testable import AnmiCore
+#if canImport(PlanetBloomCore)
+@testable import PlanetBloomCore
 #else
-@testable import AnmiAqlak
+@testable import PlanetBloom
 #endif
 
 final class PlanetTests: XCTestCase {

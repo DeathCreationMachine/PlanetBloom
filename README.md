@@ -1,4 +1,4 @@
-# ثمراتي · PlanetBloom (repo and bundle id: AnmiAqlak)
+# ثمراتي · PlanetBloom (bundle id: com.khalidsaif.anmiaqlak)
 
 A prayer-aware study companion for iPhone. Arabic first, English too. Paid upfront (SAR 3.99), no ads, no subscription, no account, no data collection.
 
@@ -20,7 +20,7 @@ The Xcode project is generated, not committed:
 ```sh
 brew install xcodegen   # or use the CI step
 xcodegen generate
-open AnmiAqlak.xcodeproj
+open PlanetBloom.xcodeproj
 ```
 
 CI (`.github/workflows/ci.yml`) runs on every push to `main`. It generates the project, builds for the iOS simulator, runs the unit and UI tests, and uploads App Store-style screenshots as the `screenshots` artifact.

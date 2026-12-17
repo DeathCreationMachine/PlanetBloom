@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds AnmiAqlak/Resources/Localizable.xcstrings and InfoPlist.xcstrings from Scripts/strings_ar.py,
+"""Builds PlanetBloom/Resources/Localizable.xcstrings and InfoPlist.xcstrings from Scripts/strings_ar.py,
 and fails if any loc("…") key in the Swift sources has no Arabic translation."""
 import glob, json, re, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
@@ -7,7 +7,7 @@ from strings_ar import AR, AR_PLURAL, EN_PLURAL, INFOPLIST
 
 root = os.path.join(os.path.dirname(__file__), "..")
 keys = set()
-for f in glob.glob(os.path.join(root, "AnmiAqlak/**/*.swift"), recursive=True):
+for f in glob.glob(os.path.join(root, "PlanetBloom/**/*.swift"), recursive=True):
     for m in re.finditer(r'loc\("((?:[^"\\]|\\.)*)"', open(f, encoding="utf-8").read()):
         keys.add(m.group(1))
 missing = sorted(k for k in keys if k not in AR and k not in AR_PLURAL)
@@ -35,9 +35,9 @@ for k in sorted(keys):
             print("Placeholder mismatch:", k, "→", AR[k]); sys.exit(1)
         strings[k] = {"extractionState": "manual", "localizations": {"ar": unit(AR[k])}}
 catalog = {"sourceLanguage": "en", "strings": strings, "version": "1.0"}
-json.dump(catalog, open(os.path.join(root, "AnmiAqlak/Resources/Localizable.xcstrings"), "w", encoding="utf-8"), ensure_ascii=False, indent=2, sort_keys=True)
+json.dump(catalog, open(os.path.join(root, "PlanetBloom/Resources/Localizable.xcstrings"), "w", encoding="utf-8"), ensure_ascii=False, indent=2, sort_keys=True)
 
 info = {"sourceLanguage": "en", "version": "1.0", "strings": {
     k: {"extractionState": "manual", "localizations": {lang: unit(v) for lang, v in vals.items()}} for k, vals in INFOPLIST.items()}}
-json.dump(info, open(os.path.join(root, "AnmiAqlak/Resources/InfoPlist.xcstrings"), "w", encoding="utf-8"), ensure_ascii=False, indent=2, sort_keys=True)
+json.dump(info, open(os.path.join(root, "PlanetBloom/Resources/InfoPlist.xcstrings"), "w", encoding="utf-8"), ensure_ascii=False, indent=2, sort_keys=True)
 print(f"OK: {len(keys)} keys, all translated to Arabic.")

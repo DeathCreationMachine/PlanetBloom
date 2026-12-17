@@ -86,18 +86,18 @@ jobs:
           set -o pipefail
           version_args=()
           if [ -n "${{ inputs.marketing_version }}" ]; then version_args=(MARKETING_VERSION="${{ inputs.marketing_version }}"); fi
-          xcodebuild archive -project AnmiAqlak.xcodeproj -scheme AnmiAqlak -configuration Release \
-            -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/AnmiAqlak.xcarchive" \
+          xcodebuild archive -project PlanetBloom.xcodeproj -scheme PlanetBloom -configuration Release \
+            -destination "generic/platform=iOS" -archivePath "$RUNNER_TEMP/PlanetBloom.xcarchive" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             OTHER_CODE_SIGN_FLAGS="--keychain $CI_KEYCHAIN" \
             'PROVISIONING_PROFILE_SPECIFIER=$(CI_PROFILE_$(TARGET_NAME))' \
-            "CI_PROFILE_AnmiAqlak=anmiaqlak AppStore CI" \
+            "CI_PROFILE_PlanetBloom=anmiaqlak AppStore CI" \
             "CI_PROFILE_FocusActivity=anmiaqlak.liveactivity AppStore CI" \
             CURRENT_PROJECT_VERSION="${{ inputs.build_number }}" "${version_args[@]}" \
             2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
-          for b in "$RUNNER_TEMP"/AnmiAqlak.xcarchive/Products/Applications/*.app "$RUNNER_TEMP"/AnmiAqlak.xcarchive/Products/Applications/*.app/PlugIns/*.appex; do
+          for b in "$RUNNER_TEMP"/PlanetBloom.xcarchive/Products/Applications/*.app "$RUNNER_TEMP"/PlanetBloom.xcarchive/Products/Applications/*.app/PlugIns/*.appex; do
             echo "== entitlements: $(basename "$b")"; codesign -d --entitlements - --xml "$b" 2>/dev/null | plutil -p - || true
           done
 
@@ -121,7 +121,7 @@ jobs:
             <key>manageAppVersionAndBuildNumber</key><false/>
           </dict></plist>
           PLIST
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/AnmiAqlak.xcarchive" \
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/PlanetBloom.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
             -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             2>&1 | tee export.log | grep -E "error:|EXPORT (SUCCEEDED|FAILED)|Upload" || true

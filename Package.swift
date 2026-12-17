@@ -4,15 +4,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "AnmiCore",
+    name: "PlanetBloomCore",
     platforms: [.iOS(.v18), .macOS(.v14)],
-    products: [.library(name: "AnmiCore", targets: ["AnmiCore"])],
+    products: [.library(name: "PlanetBloomCore", targets: ["PlanetBloomCore"])],
     dependencies: [
         .package(url: "https://github.com/batoulapps/adhan-swift", exact: "1.5.0")
     ],
     targets: [
-        .target(name: "AnmiCore", dependencies: [.product(name: "Adhan", package: "adhan-swift")], path: "AnmiAqlak/Core"),
-        .testTarget(name: "AnmiCoreTests", dependencies: ["AnmiCore"], path: "Tests/UnitTests",
+        .target(name: "PlanetBloomCore", dependencies: [.product(name: "Adhan", package: "adhan-swift")], path: "PlanetBloom/Core"),
+        .testTarget(name: "PlanetBloomCoreTests", dependencies: ["PlanetBloomCore"], path: "Tests/UnitTests",
                     exclude: ["PersistenceTests.swift"])
     ]
 )

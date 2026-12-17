@@ -7,7 +7,7 @@ we use, layers them, places one-shot events (espresso grinder, pump, steam, cup 
 clinks; distant frogs and owls) on a circular timeline so nothing breaks at the loop point,
 cross-fades the bed seam, and matches loudness to the other focus sounds.
 
-Output: AnmiAqlak/Resources/Sounds/focus-cafe.caf (80 s) and focus-night.caf (60 s),
+Output: PlanetBloom/Resources/Sounds/focus-cafe.caf (80 s) and focus-night.caf (60 s),
 mono 32 kHz IMA4 ADPCM in CAF. Needs numpy, scipy, ffmpeg.
 Usage: python3 Scripts/make_recorded_sounds.py [--cache DIR] [--wav DIR]"""
 import json, os, subprocess, sys, wave
@@ -16,7 +16,7 @@ from scipy import signal
 
 SR = 32000
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "AnmiAqlak", "Resources", "Sounds")
+OUT = os.path.join(HERE, "..", "PlanetBloom", "Resources", "Sounds")
 CACHE = sys.argv[sys.argv.index("--cache") + 1] if "--cache" in sys.argv else os.path.expanduser("~/.cache/anmi-audio")
 WAV_DIR = sys.argv[sys.argv.index("--wav") + 1] if "--wav" in sys.argv else None
 SOURCES = {s["id"]: s for s in json.load(open(os.path.join(HERE, "audio_sources.json")))}

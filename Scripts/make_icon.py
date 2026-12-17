@@ -7,7 +7,7 @@ import sys
 from PIL import Image, ImageOps
 
 src = sys.argv[1] if len(sys.argv) > 1 else "Scripts/art/icon-source.jpg"
-out = sys.argv[2] if len(sys.argv) > 2 else "AnmiAqlak/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+out = sys.argv[2] if len(sys.argv) > 2 else "PlanetBloom/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 
 img = Image.open(src).convert("RGB")
 img = ImageOps.fit(img, (1024, 1024), Image.LANCZOS, centering=(0.5, 0.5))

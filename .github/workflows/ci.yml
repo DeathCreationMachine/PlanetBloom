@@ -44,7 +44,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p ci-artifacts
-          xcodebuild build-for-testing -project AnmiAqlak.xcodeproj -scheme AnmiAqlak -configuration Debug \
+          xcodebuild build-for-testing -project PlanetBloom.xcodeproj -scheme PlanetBloom -configuration Debug \
             -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath DerivedData $SIM_SIGNING \
             2>&1 | tee ci-artifacts/build.log | grep -E "error:|warning: .*(Sendable|isolat|concurren)|TEST BUILD (SUCCEEDED|FAILED)" || true
           grep -q "TEST BUILD SUCCEEDED" ci-artifacts/build.log
@@ -54,7 +54,7 @@ jobs:
           set -o pipefail
           xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
           xcrun simctl status_bar "${{ steps.sim.outputs.id }}" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
-          xcodebuild test-without-building -project AnmiAqlak.xcodeproj -scheme AnmiAqlak \
+          xcodebuild test-without-building -project PlanetBloom.xcodeproj -scheme PlanetBloom \
             -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath DerivedData \
             -resultBundlePath TestResults.xcresult -parallel-testing-enabled NO \
             2>&1 | tee ci-artifacts/test.log | grep -E "Test (Case|Suite)|✔|✘|passed|failed|error:|\*\* TEST" || true

@@ -11,7 +11,7 @@ final class AppRouter {
 }
 
 @main
-struct AnmiAqlakApp: App {
+struct PlanetBloomApp: App {
     @State private var focus: FocusController
     @State private var router = AppRouter()
     @State private var location = LocationService()

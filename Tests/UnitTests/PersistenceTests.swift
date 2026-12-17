@@ -1,6 +1,6 @@
 import SwiftData
 import XCTest
-@testable import AnmiAqlak
+@testable import PlanetBloom
 
 /// SwiftData behaviour (iOS only; excluded from the Linux SwiftPM run).
 @MainActor

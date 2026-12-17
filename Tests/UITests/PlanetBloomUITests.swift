@@ -1,6 +1,6 @@
 import XCTest
 
-final class AnmiAqlakUITests: XCTestCase {
+final class PlanetBloomUITests: XCTestCase {
     @MainActor
     private func launch(_ scenario: String, tab: String, language: String = "ar") -> XCUIApplication {
         let app = XCUIApplication()
