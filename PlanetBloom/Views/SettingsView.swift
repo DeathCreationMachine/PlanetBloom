@@ -27,6 +27,7 @@ struct SettingsView: View {
                 prayerSection
                 todaySection
                 sessionSection
+                AppLanguageSection()
                 privacySection
                 supportSection
                 Section {
